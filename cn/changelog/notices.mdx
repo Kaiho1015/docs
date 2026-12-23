@@ -2,6 +2,25 @@
 title: "运营公告"
 ---
 
+<Update label="2026-12-23" description="Seedance 2.6 与 FLUX 3.1 系列新增四款模型">
+从北京时间 2026 年 12 月 23 日起，WaveAPI 新增 Seedance 2.6、Seedance 2.6 Flash、FLUX 3.1 Image 和 FLUX 3.1 Video。继续使用现有 API Key 和 `POST /v1/tasks` 即可，旧版模型 ID 保持不变。
+
+## 选择模型
+
+| 模型 ID | 示例规格 | 价格（美元） |
+|---|---|---|
+| `seedance-2.6` | 720p 无视频参考 | 11.70 / 百万 Token |
+| `seedance-2.6-flash` | 480p 或 720p 无视频参考 | 4.70 / 百万 Token |
+| `flux-3.1-image` | FAST 1MP | 0.016875 / 张 |
+| `flux-3.1-video` | FAST 720p 纯文本或仅首帧 | 0.1125 / 秒 |
+
+## 从一张图做出一段视频
+
+用 FLUX 3.1 Image 生成一张雪地红狐图，把 `result.images[0].url` 传给 FLUX 3.1 Video 的 `first_frame_image`，再写下“镜头缓缓后退，红狐向前跃起，落地时雪沫飞散”。只传首帧按普通档计费，使用参考素材数组则按参考档计费。
+
+Seedance 支持 4–30 秒视频和自动时长，按实际 Token 用量结算。使用参考视频会改变用量和费率。实际计费以调用时的[模型价目表](/pricing)为准。
+</Update>
+
 <Update label="2026-12-17" description="新增 4 款图像与视频模型，支持 Lyria 4">
 ## 从商品图到有声短片
 

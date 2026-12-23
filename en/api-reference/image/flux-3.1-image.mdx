@@ -1,0 +1,85 @@
+---
+title: "FLUX 3.1 Image"
+description: "Generate or edit images up to 16MP from text and up to ten references in fast or quality mode."
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+Generate or edit images up to 16MP from text and up to ten references in fast or quality mode.
+
+## Submit a task
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "flux-3.1-image",
+  "action": "generate",
+  "prompt": "A red fox walking through snow in a sunlit pine forest",
+  "resolution": "1mp",
+  "mode": "fast"
+}'
+```
+
+## Parameters
+
+<ParamField body="model" type="string">
+  `flux-3.1-image`
+</ParamField>
+
+<ParamField body="action" type="string">
+  generate / edit
+</ParamField>
+
+<ParamField body="prompt" type="string">
+  Describe the scene and motion.
+</ParamField>
+
+<ParamField body="resolution" type="string">
+  1mp / 2mp / 4mp / 8mp / 12mp / 16mp. Default 1mp
+</ParamField>
+
+<ParamField body="mode" type="string">
+  fast prioritizes speed. quality prioritizes detail and is the default.
+</ParamField>
+
+<ParamField body="image_urls" type="string[]">
+  Reference image URLs, up to 10
+</ParamField>
+
+<ParamField body="mask_url" type="string">
+  Provide a mask with a source image.
+</ParamField>
+
+<ParamField body="width" type="integer">
+  Pair with height. Omit resolution and aspect_ratio.
+</ParamField>
+
+<ParamField body="height" type="integer">
+  250,000–16,822,272 pixels, shortest edge at least 177 pixels, maximum ratio 8:1.
+</ParamField>
+
+<ParamField body="bounding_boxes" type="array">
+  Place subjects using bounding boxes.
+</ParamField>
+
+## Pricing and results
+
+Each request returns one image.
+
+| Tier | USD / image |
+|---|---:|
+| QUALITY 1mp | 0.03375 |
+| FAST 1mp | 0.016875 |
+| QUALITY 2mp | 0.04725 |
+| FAST 2mp | 0.027 |
+| QUALITY 4mp | 0.0675 |
+| FAST 4mp | 0.045 |
+| QUALITY 8mp | 0.14625 |
+| FAST 8mp | 0.07425 |
+| QUALITY 12mp | 0.228375 |
+| FAST 12mp | 0.100125 |
+| QUALITY 16mp | 0.315 |
+| FAST 16mp | 0.12375 |
+
+Poll `GET /v1/tasks/{task_id}`. On completion, read `result.images[0].url` and the final charge in `cost_usd`.

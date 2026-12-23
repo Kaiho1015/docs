@@ -1,0 +1,85 @@
+---
+title: "FLUX 3.1 Image"
+description: "通过文字或最多 10 张图片生成或编辑图像，可选快速和高质量模式，最高 16MP。"
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+通过文字或最多 10 张图片生成或编辑图像，可选快速和高质量模式，最高 16MP。
+
+## 提交任务
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "flux-3.1-image",
+  "action": "generate",
+  "prompt": "晨光穿过雪松，一只红狐踏过雪地",
+  "resolution": "1mp",
+  "mode": "fast"
+}'
+```
+
+## 参数
+
+<ParamField body="model" type="string">
+  `flux-3.1-image`
+</ParamField>
+
+<ParamField body="action" type="string">
+  generate / edit
+</ParamField>
+
+<ParamField body="prompt" type="string">
+  描述画面和动作。
+</ParamField>
+
+<ParamField body="resolution" type="string">
+  1mp / 2mp / 4mp / 8mp / 12mp / 16mp，默认 1mp
+</ParamField>
+
+<ParamField body="mode" type="string">
+  fast 优先速度，quality 优先细节，默认 quality。
+</ParamField>
+
+<ParamField body="image_urls" type="string[]">
+  参考图片链接，最多 10
+</ParamField>
+
+<ParamField body="mask_url" type="string">
+  配合原图指定编辑区域。
+</ParamField>
+
+<ParamField body="width" type="integer">
+  和 height 同传。省略 resolution 和 aspect_ratio。
+</ParamField>
+
+<ParamField body="height" type="integer">
+  总像素 250,000–16,822,272，短边至少 177 像素，长宽比不超过 8:1。
+</ParamField>
+
+<ParamField body="bounding_boxes" type="array">
+  指定物体位置。
+</ParamField>
+
+## 计费和结果
+
+每次返回一张图片。
+
+| 规格 | 美元 / 张 |
+|---|---:|
+| QUALITY 1mp | 0.03375 |
+| FAST 1mp | 0.016875 |
+| QUALITY 2mp | 0.04725 |
+| FAST 2mp | 0.027 |
+| QUALITY 4mp | 0.0675 |
+| FAST 4mp | 0.045 |
+| QUALITY 8mp | 0.14625 |
+| FAST 8mp | 0.07425 |
+| QUALITY 12mp | 0.228375 |
+| FAST 12mp | 0.100125 |
+| QUALITY 16mp | 0.315 |
+| FAST 16mp | 0.12375 |
+
+使用 `GET /v1/tasks/{task_id}` 查询任务。完成后读取 `result.images[0].url` 及实际费用 `cost_usd`.

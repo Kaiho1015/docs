@@ -1,0 +1,85 @@
+---
+title: "Seedance 2.6"
+description: "生成 4–30 秒最高 4K 视频，支持首尾帧、多模态参考、编辑与续写，按实际 Token 结算。"
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+生成 4–30 秒最高 4K 视频，支持首尾帧、多模态参考、编辑与续写，按实际 Token 结算。
+
+## 提交任务
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "seedance-2.6",
+  "action": "generate",
+  "prompt": "晨光穿过雪松，一只红狐踏过雪地",
+  "resolution": "720p",
+  "duration": 4
+}'
+```
+
+## 参数
+
+<ParamField body="model" type="string">
+  `seedance-2.6`
+</ParamField>
+
+<ParamField body="action" type="string">
+  generate / reference / edit / extend
+</ParamField>
+
+<ParamField body="prompt" type="string">
+  描述画面和动作。
+</ParamField>
+
+<ParamField body="resolution" type="string">
+  720p / 1080p / 4k，默认 720p
+</ParamField>
+
+<ParamField body="duration" type="integer">
+  4–30 秒，默认 5 秒。传 -1 自动决定时长。编辑时省略或传 -1。
+</ParamField>
+
+<ParamField body="image_urls" type="string[]">
+  参考图片链接，最多 30
+</ParamField>
+
+<ParamField body="first_frame_image" type="string">
+  首帧图片链接。
+</ParamField>
+
+<ParamField body="video_urls" type="string[]">
+  最多 10 段，总长不超过 30 秒。编辑或续写时传一段。
+</ParamField>
+
+<ParamField body="audio_urls" type="string[]">
+  音频参考链接。
+</ParamField>
+
+<ParamField body="last_frame_image" type="string">
+  需与首帧一起使用。
+</ParamField>
+
+<ParamField body="generate_audio" type="boolean">
+  是否生成同步音频。
+</ParamField>
+
+## 计费和结果
+
+提交时的预算检查以预估费用为准，最终费用可能更高或更低。例如，720p 无参考视频生成 4 秒，预估 1.01088 美元。若返回 87,300 Token，最终费用为 1.02141 美元。
+
+无标记档位适用于无参考视频的请求。自动时长按 30 秒预估，传参考视频时另按 30 秒输入预留，完成后按实际 Token 结算。
+
+| 规格 | 美元 / 百万 Token |
+|---|---:|
+| 720p | 11.7 |
+| 720p 有参考视频 | 7 |
+| 1080p | 12.8 |
+| 1080p 有参考视频 | 7.7 |
+| 4k | 5.2 |
+| 4k 有参考视频 | 3.2 |
+
+使用 `GET /v1/tasks/{task_id}` 查询任务。完成后读取 `result.videos[0].url` 及实际费用 `cost_usd`.

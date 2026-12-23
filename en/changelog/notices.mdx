@@ -2,6 +2,25 @@
 title: "Service Notices"
 ---
 
+<Update label="2026-12-23" description="Four new Seedance 2.6 and FLUX 3.1 models">
+Starting December 23, 2026 (UTC+8), use Seedance 2.6, Seedance 2.6 Flash, FLUX 3.1 Image and FLUX 3.1 Video with your existing API key and `POST /v1/tasks`. Existing model IDs remain available.
+
+## Choose a model
+
+| Model ID | Example setting | Price (USD) |
+|---|---|---|
+| `seedance-2.6` | 720p without video input | 11.70 / million tokens |
+| `seedance-2.6-flash` | 480p or 720p without video input | 4.70 / million tokens |
+| `flux-3.1-image` | FAST 1MP | 0.016875 / image |
+| `flux-3.1-video` | FAST 720p text or first frame only | 0.1125 / second |
+
+## Turn a still into a clip
+
+Generate a photo of a red fox in snow with FLUX 3.1 Image. Pass `result.images[0].url` as `first_frame_image` to FLUX 3.1 Video and describe the camera pulling back as the fox leaps forward. A first frame alone uses the standard rate. Reference arrays use the reference rate.
+
+Seedance supports 4–30 seconds or automatic duration and bills actual tokens. Video references affect both usage and rates. Check [pricing](/pricing) when submitting a task.
+</Update>
+
 <Update label="2026-12-17" description="Four new image and video models plus Lyria 4">
 ## Turn a product image into a video
 

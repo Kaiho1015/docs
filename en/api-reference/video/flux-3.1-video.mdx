@@ -1,0 +1,90 @@
+---
+title: "FLUX 3.1 Video"
+description: "Create 5–20 second videos with audio up to 4K from text, a first frame or up to eight references."
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+Create 5–20 second videos with audio up to 4K from text, a first frame or up to eight references.
+
+## Submit a task
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "flux-3.1-video",
+  "action": "generate",
+  "prompt": "A red fox walking through snow in a sunlit pine forest",
+  "resolution": "720p",
+  "duration": 5,
+  "mode": "fast"
+}'
+```
+
+## Parameters
+
+<ParamField body="model" type="string">
+  `flux-3.1-video`
+</ParamField>
+
+<ParamField body="action" type="string">
+  generate / reference / edit
+</ParamField>
+
+<ParamField body="prompt" type="string">
+  Describe the scene and motion.
+</ParamField>
+
+<ParamField body="resolution" type="string">
+  720p / 1080p / 2k / 4k. Default 720p
+</ParamField>
+
+<ParamField body="duration" type="integer">
+  5–20 seconds, default 5.
+</ParamField>
+
+<ParamField body="mode" type="string">
+  fast prioritizes speed. quality prioritizes detail and is the default.
+</ParamField>
+
+<ParamField body="image_urls" type="string[]">
+  Reference image URLs, up to 8
+</ParamField>
+
+<ParamField body="first_frame_image" type="string">
+  Mutually exclusive with reference arrays.
+</ParamField>
+
+<ParamField body="video_urls" type="string[]">
+  Up to eight combined image, audio and video references.
+</ParamField>
+
+<ParamField body="audio_urls" type="string[]">
+  Audio reference URLs.
+</ParamField>
+
+## Pricing and results
+
+Resolution selects a tier. Actual dimensions can vary, such as 1280 × 704 for 720p. A first frame alone costs the same as text only. Reference arrays use reference rates.
+
+| Tier | USD / second |
+|---|---:|
+| QUALITY 720p | 0.135 |
+| QUALITY 720p references | 0.14625 |
+| FAST 720p | 0.1125 |
+| FAST 720p references | 0.12375 |
+| QUALITY 1080p | 0.2475 |
+| QUALITY 1080p references | 0.25875 |
+| FAST 1080p | 0.225 |
+| FAST 1080p references | 0.23625 |
+| QUALITY 2k | 0.315 |
+| QUALITY 2k references | 0.3375 |
+| FAST 2k | 0.2925 |
+| FAST 2k references | 0.315 |
+| QUALITY 4k | 0.46125 |
+| QUALITY 4k references | 0.495 |
+| FAST 4k | 0.43875 |
+| FAST 4k references | 0.4725 |
+
+Poll `GET /v1/tasks/{task_id}`. On completion, read `result.videos[0].url` and the final charge in `cost_usd`.

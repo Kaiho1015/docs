@@ -1,0 +1,85 @@
+---
+title: "Seedance 2.6 Flash"
+description: "Generate, edit or extend 4–30 second videos up to 1080p with frame controls and mixed references. Billed on actual tokens."
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+Generate, edit or extend 4–30 second videos up to 1080p with frame controls and mixed references. Billed on actual tokens.
+
+## Submit a task
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "seedance-2.6-flash",
+  "action": "generate",
+  "prompt": "A red fox walking through snow in a sunlit pine forest",
+  "resolution": "480p",
+  "duration": 4
+}'
+```
+
+## Parameters
+
+<ParamField body="model" type="string">
+  `seedance-2.6-flash`
+</ParamField>
+
+<ParamField body="action" type="string">
+  generate / reference / edit / extend
+</ParamField>
+
+<ParamField body="prompt" type="string">
+  Describe the scene and motion.
+</ParamField>
+
+<ParamField body="resolution" type="string">
+  720p / 480p / 1080p. Default 720p
+</ParamField>
+
+<ParamField body="duration" type="integer">
+  4–30 seconds, default 5. Use -1 for automatic duration. Omit for edits or use -1.
+</ParamField>
+
+<ParamField body="image_urls" type="string[]">
+  Reference image URLs, up to 30
+</ParamField>
+
+<ParamField body="first_frame_image" type="string">
+  Opening frame URL.
+</ParamField>
+
+<ParamField body="video_urls" type="string[]">
+  Up to ten clips totaling 30 seconds. Use one for edit or extend.
+</ParamField>
+
+<ParamField body="audio_urls" type="string[]">
+  Audio reference URLs.
+</ParamField>
+
+<ParamField body="last_frame_image" type="string">
+  Requires a first frame.
+</ParamField>
+
+<ParamField body="generate_audio" type="boolean">
+  Generate synchronized audio.
+</ParamField>
+
+## Pricing and results
+
+Budget checks use the estimate at submission. The final charge may be higher or lower.
+
+Unmarked tiers apply without video input. Automatic duration reserves 30 seconds. Video references reserve another 30 input seconds. Final billing uses actual tokens.
+
+| Tier | USD / million tokens |
+|---|---:|
+| 720p | 4.70 |
+| 720p with video | 2.80 |
+| 480p | 4.70 |
+| 480p with video | 2.80 |
+| 1080p | 4.20 |
+| 1080p with video | 2.50 |
+
+Poll `GET /v1/tasks/{task_id}`. On completion, read `result.videos[0].url` and the final charge in `cost_usd`.
