@@ -65,21 +65,8 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 
 ## Pricing and results
 
-Each request returns one image.
+Each request returns one image, priced by output resolution tier (MP) and mode (`quality` / `fast`).
 
-| Tier | USD / image |
-|---|---:|
-| QUALITY 1mp | 0.03375 |
-| FAST 1mp | 0.016875 |
-| QUALITY 2mp | 0.04725 |
-| FAST 2mp | 0.027 |
-| QUALITY 4mp | 0.0675 |
-| FAST 4mp | 0.045 |
-| QUALITY 8mp | 0.14625 |
-| FAST 8mp | 0.07425 |
-| QUALITY 12mp | 0.228375 |
-| FAST 12mp | 0.100125 |
-| QUALITY 16mp | 0.315 |
-| FAST 16mp | 0.12375 |
+See live USD pricing and estimates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), in the [model catalog](https://wave.qingbo.ai/explore), or via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote).
 
 Poll `GET /v1/tasks/{task_id}`. On completion, read `result.images[0].url` and the final charge in `cost_usd`.

@@ -4,7 +4,11 @@ description: "将文本转换为自然流畅的语音"
 api: "POST https://api.qingbo.ai/v1/audio/speech"
 ---
 
-同步接口：请求返回的就是音频文件本身，没有 `task_id`，不需要轮询。本端点只服务 `gpt-4o-mini-tts`；需要歌曲或人声演唱时用 [Suno 音乐生成](/cn/api-reference/audio/suno)。
+同步接口：请求返回的就是音频文件本身，没有 `task_id`，不需要轮询。需要歌曲或人声演唱时用 [Suno 音乐生成](/cn/api-reference/audio/suno)。
+
+<Warning>
+**上游停服预告（2027-01-06）**：OpenAI 已公告将于 **2027 年 1 月 6 日** 关闭 `tts-1`、`tts-1-hd` 与 `gpt-4o-mini-tts`（含快照 `gpt-4o-mini-tts-2025-03-20`、`gpt-4o-mini-tts-2025-12-15`）。清波 API 将于当日随上游同步下架上述型号；官方替代模型 `gpt-realtime-2.1-mini` 走 **Realtime API**，无法继续沿用 `/v1/audio/speech` 接口，请尽早规划迁移。
+</Warning>
 
 <RequestExample>
 ```bash cURL

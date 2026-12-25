@@ -41,8 +41,8 @@ description: "全部文本模型的目录：支持的能力、计费方式与调
 
 | 入口 | 工具类型 | 模型 |
 |---|---|---|
-| `POST /v1/responses` | `web_search`、`web_search_preview` | `gpt-5.6-luna` `gpt-5.6-terra` `gpt-5.6-sol` `gpt-5.5` `gpt-5.4` `gpt-5.4-mini` `gpt-5.4-nano` `gpt-5.2` `gpt-5.1` `gpt-5` `gpt-5-mini` `gpt-5-nano` `o3` `claude-fable-5.2` `claude-fable-5-1` `claude-fable-5` `claude-opus-5-5` `claude-sonnet-5-5` `claude-opus-5` `claude-sonnet-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-haiku-4-5` `qwen3.8-max` `qwen3.8-max-0902` `qwen3.8-2.4t-a95b` `qwen3.8-27b` `qwen3.8-flash` `qwen3.7-flash` |
-| `POST /v1/messages` | `web_search_20250305` | `claude-fable-5.2` `claude-fable-5-1` `claude-fable-5` `claude-opus-5-5` `claude-sonnet-5-5` `claude-opus-5` `claude-sonnet-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-haiku-4-5` |
+| `POST /v1/responses` | `web_search`、`web_search_preview` | `gpt-5.6-luna` `gpt-5.6-terra` `gpt-5.6-sol` `gpt-5.5` `gpt-5.4` `gpt-5.4-mini` `gpt-5.4-nano` `gpt-5.2` `gpt-5.1` `gpt-5` `gpt-5-mini` `gpt-5-nano` `o3` `claude-opus-5-6` `claude-sonnet-5-6` `claude-fable-5.2` `claude-fable-5-1` `claude-fable-5` `claude-opus-5-5` `claude-sonnet-5-5` `claude-opus-5` `claude-sonnet-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-haiku-4-5` `qwen3.8-max` `qwen3.8-max-0902` `qwen3.8-2.4t-a95b` `qwen3.8-27b` `qwen3.8-flash` `qwen3.7-flash` |
+| `POST /v1/messages` | `web_search_20250305` | `claude-opus-5-6` `claude-sonnet-5-6` `claude-fable-5.2` `claude-fable-5-1` `claude-fable-5` `claude-opus-5-5` `claude-sonnet-5-5` `claude-opus-5` `claude-sonnet-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-haiku-4-5` |
 
 表外模型在 `/v1/responses` 上带联网搜索工具时，该工具被忽略，不执行搜索、不收搜索费（`gpt-5-pro`、`gpt-5.2-pro`、`gpt-5.4-pro`、`gpt-5.3-codex`、`o3-pro` 不支持工具调用，返回 `400`）；`tool_choice` 强制指定联网搜索时返回 `400`。表外模型在 `/v1/messages` 上带联网搜索工具返回 `400`。Chat 接口不提供联网搜索。
 
@@ -82,7 +82,7 @@ quota      = 费用（USD） × 500,000，向下取整，最低 1
 | 只有缓存读 | 配了 `cache_read` | `gpt-6.2-astra` `gpt-6.2-sol` `gpt-6.1-terra` `gpt-5.5` `gpt-5.4` `gpt-5.4-mini` `gpt-5.4-nano` `gpt-5.2` `gpt-5.1` `gpt-5` `gpt-5-mini` `gpt-5-nano` `gpt-4.1` `gpt-4.1-mini` `grok-4.7` `grok-4.6` `gemini-4-neon` `gemini-4-argon` `gemini-4-carbon` `gemini-4-hydrogen` `gemini-3.6-flash` `gemini-3.7-flash` `gemini-3.8-flash` `kimi-k3` `glm-5.3` `glm-5.3-flash` |
 | 缓存读 + 写 | 再配 `cache_write` | `gpt-5.6-luna` `gpt-5.6-terra` `gpt-5.6-sol` `gpt-6-astra` `gpt-6-sol` `gpt-6-luna` `gpt-6.1-sol` `qwen3.8-max` `qwen3.8-max-0902` `qwen3.8-2.4t-a95b` `qwen3.8-27b` `qwen3.8-flash` `qwen3.7-flash` |
 | 缓存读 + 30 分钟写 + 12 小时写 | 配了 `cache_read` + `cache_write`（30m / 12h 两档 TTL） | `gpt-6.3-astra` |
-| 缓存读 + 5 分钟写 + 1 小时写 | 再配 `cache_write_1h` | `claude-fable-5.2` `claude-fable-5-1` `claude-fable-5` `claude-opus-5-5` `claude-sonnet-5-5` `claude-haiku-5-5` `claude-opus-5` `claude-sonnet-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-sonnet-4-6` `claude-haiku-4-5` |
+| 缓存读 + 5 分钟写 + 1 小时写 | 再配 `cache_write_1h` | `claude-opus-5-6` `claude-sonnet-5-6` `claude-fable-5.2` `claude-fable-5-1` `claude-fable-5` `claude-opus-5-5` `claude-sonnet-5-5` `claude-haiku-5-5` `claude-opus-5` `claude-sonnet-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-sonnet-4-6` `claude-haiku-4-5` |
 | 时段缓存价 | `text_schedule` 各时段带 `cache_read` | `deepseek-v4.1-flash` `deepseek-v4-pro` `deepseek-v4-flash` |
 
 ### 自动缓存与显式缓存
@@ -94,7 +94,7 @@ quota      = 费用（USD） × 500,000，向下取整，最低 1
 
 | 模型 | 显式 `cache_control` |
 |---|---|
-| `claude-fable-5.2` `claude-fable-5-1` `claude-fable-5` `claude-opus-5-5` `claude-sonnet-5-5` `claude-haiku-5-5` `claude-opus-5` `claude-sonnet-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-sonnet-4-6` `claude-haiku-4-5` | ✅ 放行，三档缓存价齐备（读 / 5 分钟写 / 1 小时写） |
+| `claude-opus-5-6` `claude-sonnet-5-6` `claude-fable-5.2` `claude-fable-5-1` `claude-fable-5` `claude-opus-5-5` `claude-sonnet-5-5` `claude-haiku-5-5` `claude-opus-5` `claude-sonnet-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-sonnet-4-6` `claude-haiku-4-5` | ✅ 放行，三档缓存价齐备（读 / 5 分钟写 / 1 小时写） |
 | `qwen3.8-*`、`qwen3.7-flash` | ✅ 放行，写入按缓存写入价计，显式命中按缓存读价计 |
 | 所有 `gemini-*` | 上游只有自动缓存，`cache_control` 不生效；原生接口的 `cachedContent` 不支持，传入返回 400 |
 | 两项计价模型 | `cache_control` 会被忽略，输入全部按输入价计费 |
@@ -231,6 +231,8 @@ GPT-5 及之后的模型用 `max_completion_tokens` 限制输出、用 `reasonin
 
 | 模型 ID | 计费方式 | JSON / 工具 |
 |---|---|:---:|
+| `claude-opus-5-6` | 含缓存三档 | ✓ / ✓ |
+| `claude-sonnet-5-6` | 含缓存三档 | ✓ / ✓ |
 | `claude-fable-5.2` | 含缓存三档 | ✓ / ✓ |
 | `claude-fable-5-1` | 含缓存三档 | — / ✓ |
 | `claude-fable-5` | 含缓存三档 | — / ✓ |
@@ -247,6 +249,8 @@ GPT-5 及之后的模型用 `max_completion_tokens` 限制输出、用 `reasonin
 
 **模型备注**
 
+- `claude-opus-5-6` — 最大输入 1M、最大输出 128K；缓存写入分 5 分钟 / 1 小时两档；支持 JSON Schema 结构化输出与严格工具调用；自适应思考始终开启且不可关闭，默认思考强度为 `medium`（支持 `-low` / `-medium` / `-high` / `-xhigh` / `-max` 档位后缀）
+- `claude-sonnet-5-6` — 最大输入 1M、最大输出 128K；缓存写入分 5 分钟 / 1 小时两档；支持 JSON Schema 结构化输出与严格工具调用；自适应思考始终开启且不可关闭，默认思考强度为 `medium`（支持 `-low` / `-medium` / `-high` / `-xhigh` / `-max` 档位后缀）
 - `claude-fable-5.2` — 缓存写入分 5 分钟 / 1 小时两档
 - `claude-fable-5-1` — 缓存写入分 5 分钟 / 1 小时两档；最大输入 1M、最大输出 128K；不支持 JSON Schema 结构化输出；`tool_choice` 只接受 `"auto"`，`"required"` 与指定函数名会返回 400
 - `claude-fable-5` — 缓存写入分 5 分钟 / 1 小时两档；最大输入 1M、最大输出 128K；不支持 JSON Schema 结构化输出；`tool_choice` 只接受 `"auto"`

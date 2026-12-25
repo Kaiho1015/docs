@@ -69,17 +69,10 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 
 ## 计费和结果
 
-提交时的预算检查以预估费用为准，最终费用可能更高或更低。例如，720p 无参考视频生成 4 秒，预估 1.01088 美元。若返回 87,300 Token，最终费用为 1.02141 美元。
+提交时的预算检查以预估费用为准，最终费用按任务完成时上游返回的实际 Token 用量双向结算（多退少补），可能高于或低于预估值。
 
-无标记档位适用于无参考视频的请求。自动时长按 30 秒预估，传参考视频时另按 30 秒输入预留，完成后按实际 Token 结算。
+未传参考视频与包含参考视频分别对应不同分辨率档位单价；自动时长按 30 秒预估，传参考视频时另按 30 秒输入预留。
 
-| 规格 | 美元 / 百万 Token |
-|---|---:|
-| 720p | 11.7 |
-| 720p 有参考视频 | 7 |
-| 1080p | 12.8 |
-| 1080p 有参考视频 | 7.7 |
-| 4k | 5.2 |
-| 4k 有参考视频 | 3.2 |
+实时美元单价与预估报价请以控制台 [定价页](https://wave.qingbo.ai/pricing)、[模型目录](https://wave.qingbo.ai/explore) 或 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote) 为准。
 
-使用 `GET /v1/tasks/{task_id}` 查询任务。完成后读取 `result.videos[0].url` 及实际费用 `cost_usd`.
+使用 `GET /v1/tasks/{task_id}` 查询任务。完成后读取 `result.videos[0].url` 及实际费用 `cost_usd`。

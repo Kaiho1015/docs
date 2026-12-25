@@ -2,374 +2,169 @@
 title: "价格调整"
 ---
 
-<Update label="2026-12-23" description="Seedance 2.6 与 FLUX 3.1 系列新增四款模型">
-| 模型 ID | 示例规格 | 价格（美元） |
-|---|---|---|
-| `seedance-2.6` | 720p 无视频参考 | 11.70 / 百万 Token |
-| `seedance-2.6-flash` | 480p 或 720p 无视频参考 | 4.70 / 百万 Token |
-| `flux-3.1-image` | FAST 1MP | 0.016875 / 张 |
-| `flux-3.1-video` | FAST 720p 纯文本或仅首帧 | 0.1125 / 秒 |
+<Note>
+**实时美元单价唯一入口**：文档不再写死任何静态美元价格数字。所有模型的当前实时美元单价、阶梯档位、分组倍率及调用前预估，请统一访问门户 [定价页](https://wave.qingbo.ai/pricing)、[模型目录](https://wave.qingbo.ai/explore)，或调用 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote) 与 `GET /v1/models`。
+</Note>
 
-Seedance 支持 4–30 秒视频和自动时长，按实际 Token 用量结算。使用参考视频会改变用量和费率。实际计费以调用时的[模型价目表](/pricing)为准。
+<Update label="2026-12-25" description="文档去固定价格化与 Claude Opus 5.6 / Sonnet 5.6 上线">
+- **全站文档实时查价统一**：移除历史变更日志与媒体文档页中的静态美元价格表格，统一指向 [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing) 与报价接口实时查价。
+- **Claude Opus 5.6 & Sonnet 5.6 上线（`claude-opus-5-6` / `claude-sonnet-5-6`）**：按输入、输出、缓存读取、5 分钟/1 小时缓存写入及 `web_search_20250305` 联网搜索分项计费，实时单价见 [定价页](https://wave.qingbo.ai/pricing)。
 </Update>
-
+<Update label="2026-12-23" description="Seedance 2.6 与 FLUX 3.1 系列新增四款模型">
+Seedance 支持 4–30 秒视频和自动时长，按实际 Token 用量结算。使用参考视频会改变用量和费率。实际计费以调用时的[模型价目表](https://wave.qingbo.ai/pricing)为准。
+</Update>
 <Update label="2026-12-17" description="新增 4 款图像与视频模型，支持 Lyria 4">
 Muse Image 按张和分辨率计费。三款视频按输出秒数与分辨率计费，音轨不加价。Lyria 4 的生成和三种编辑均按次计费。
 
-| 模型 | 规格 | 首发价（美元） |
-|---|---|---:|
-| `muse-image-2-rev` | 1K / 2K | 0.006 / 0.009 每张 |
-| `muse-video-2-rev` | 720p | 0.015 每秒 |
-| `kling-v4.5-preview` | 480p / 1080p | 0.053 / 0.199 每秒 |
-| `pixverse-v7` | 480p / 720p / 1080p / 2K | 0.0324 / 0.0639 / 0.1278 / 0.2403 每秒 |
-| `flow-music` | lyria-4 | 0.0675 每次 |
-
-[Muse Image 2.0 经济版](/cn/api-reference/image/muse-image-2-rev) · [Muse Video 2.0 经济版](/cn/api-reference/video/muse-video-2-rev) · [Kling 4.5 Preview](/cn/api-reference/video/kling-v4.5-preview) · [PixVerse V7](/cn/api-reference/video/pixverse-v7) · [Lyria 4](/cn/api-reference/audio/flow-music/flow-music)
+- [Muse Image 2.0 经济版](/cn/api-reference/image/muse-image-2-rev) · [Muse Video 2.0 经济版](/cn/api-reference/video/muse-video-2-rev) · [Kling 4.5 Preview](/cn/api-reference/video/kling-v4.5-preview) · [PixVerse V7](/cn/api-reference/video/pixverse-v7) · [Lyria 4](/cn/api-reference/audio/flow-music/flow-music)（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-12-14" description="GPT-6.3 Astra 首发定价">
-**OpenAI 旗舰推理模型 `gpt-6.3-astra` 首发阶梯与缓存定价（官方标价 8.2 折，USD / 1M Tokens）**
-
-| 计费档位（按单次总输入判断） | 输入 | 输出 | 缓存读取 | 缓存写入（30 分钟） | 缓存写入（12 小时） |
-|---|---:|---:|---:|---:|---:|
-| 标准档（总输入 ≤ 272,000 Tokens） | **\$6.56** | **\$32.80** | \$0.328 | \$8.20 | \$16.40 |
-| 长上下文档（总输入 > 272,000 Tokens） | **\$13.12** | **\$49.20** | \$0.656 | \$16.40 | \$32.80 |
+- `gpt-6.3-astra`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 
 单次请求总输入（含缓存读写）恰好等于 `272,000` Tokens 时按标准档计费；超过 `272,000` Tokens 时，整单的输入、输出与缓存读写均切换至长上下文档费率。缓存读写单价替代对应普通输入费用，不重复叠加。详见 [文本模型总览](/cn/api-reference/text/overview)。
 </Update>
-
 <Update label="2026-12-11" description="Seed Audio 1.5 首发定价">
 **字节跳动多模态音频 `seed-audio-1.5` 首发分档定价（按实际输出毫秒时长结算）**
 
-| 工作流档位 | 单价（USD / 分钟） | 单价（USD / 秒） | 默认初始冻结（完成后按实际 `duration_ms` 双向退多/补差） |
-|---|---:|---:|---|
-| 音频分轨（`separate`，按所有输出音轨时长之和） | **\$0.060 / 分钟** | **\$0.001 / 秒** | 默认按 180s（\$0.18）冻结 |
-| 文生音频 / 音图参考（`text` / `reference`） | **\$0.180 / 分钟** | **\$0.003 / 秒** | 默认按 60s（\$0.18）冻结 |
-| 视频配音与翻译（`dubbing`） | **\$0.720 / 分钟** | **\$0.012 / 秒** | 默认按 60s（\$0.72）冻结 |
-| 视频参考生声轨（`reference_video`） | **\$1.080 / 分钟** | **\$0.018 / 秒** | 默认按 60s（\$1.08）冻结 |
-
 可传入可选 `duration`（`5`–`360` 秒）调整初始冻结估算时长；任务失败、取消或安全拦截零扣费全额退还。详见 [Seed Audio 1.5](/cn/api-reference/audio/seed-audio)。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-12-10" description="Nano Banana 3 首发定价与 Grok 视频 1080p 阶梯价">
 **Nano Banana 3 官方版与经济版首发定价；`grok-imagine-video-1.5-rev` 新增 1080p 档位费率**
 
 - **`gemini-nano-banana-3`（官方版，按实际 Token + 联网搜索次数结算）**：
 
-| 计费分项 | 单价（USD） | 参考折算说明 |
-|---|---|---|
-| 文本输入 / 图片输入 | **\$1.35 / 1M tokens** | 图片输入单张约 70–2,240 tokens（随 `media_resolution` 变化） |
-| 文本输出（含 Thinking / SVG 代码） | **\$6.75 / 1M tokens** | 分层 SVG 预留押金约 **~\$0.0454**（按实际产出结算退差） |
-| 图片输出 | **\$27.00 / 1M tokens** | 单张图像输出参考价：1K **~\$0.0302**｜2K **~\$0.0454**｜4K **~\$0.1021**｜8K **~\$0.3062** |
-| 联网搜索 / 搜图附加费 | **\$16.80 / 1,000 次**（**\$0.0168 / 次**） | 仅在开启 `google_search` / `google_image_search` 并实际触发检索时收取 |
-
 - **`gemini-nano-banana-3-rev`（经济版，按成功交付张数固定阶梯计费）**：
-
-| 模型 ID | 1K（默认） | 2K | 4K | 8K | 参考图与联网搜索附加费 |
-|---|---|---|---|---|---|
-| `gemini-nano-banana-3-rev` | **\$0.015 / 张** | **\$0.018 / 张** | **\$0.023 / 张** | **\$0.026 / 张** | 免费（已含在单张固定价内） |
 
 - **`grok-imagine-video-1.5-rev` 补齐 `1080p` 阶梯单价**：
 
-| 模型 ID | 480p | 720p | 1080p（新增） | 参考图附加费 |
-|---|---|---|---|---|
-| `grok-imagine-video-1.5-rev` | \$0.011475 / 秒 | \$0.02151 / 秒 | **\$0.0394 / 秒** | 免费（最多 7 张） |
-
-参数与计费口径详见 [Nano Banana 3](/cn/api-reference/image/gemini/nano-banana-3)、[Nano Banana 3 经济版](/cn/api-reference/image/gemini/nano-banana-3-rev) 与 [Grok Imagine Video 系列](/cn/api-reference/video/grok-imagine-video)。
+- [Nano Banana 3](/cn/api-reference/image/gemini/nano-banana-3) · [Nano Banana 3 经济版](/cn/api-reference/image/gemini/nano-banana-3-rev) · [Grok Imagine Video 系列](/cn/api-reference/video/grok-imagine-video)（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-12-08" description="HappyWan 与 Prime 首发定价">
-**阿里云全模态视频 `happywan` 与 `happywan-prime` 上线定价（USD / 秒）**
-
-| 模型 ID | 定位 | 480P | 720P | 1080P（默认） | 参考 / 编辑输入视频费率 |
-|---|---|---|---|---|---|
-| `happywan` | 标准版 | \$0.0429 / 秒 | \$0.0857 / 秒 | \$0.1714 / 秒 | 与输出单价一致 |
-| `happywan-prime` | 优速版 | \$0.0643 / 秒 | \$0.1286 / 秒 | \$0.2571 / 秒 | 输出单价的 60%（\$0.0386 / \$0.0771 / \$0.1543） |
+- `happywan`, `happywan-prime`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 
 原生同步音频默认包含在每秒单价内（关闭音频单价不变），参考图片（最多 50 张）与参考音频（最多 10 段）免费；智能时长（`duration: -1`）按实际生成秒数结算。详见 [HappyWan 系列](/cn/api-reference/video/happywan)。
 </Update>
-
 <Update label="2026-12-06" description="Seedream 5.5 4K 定价及 FLUX / Grok 费率调整">
 **Seedream 5.5 新增 4K 档位定价；FLUX 与 Grok 官方系列费率同步更新**
 
-- **`seedream-5.5`**：新增 `4k` 输出档位，单价 **\$0.0711 / 张**；`1k` / `1.5k`（\$0.018 / 张）、`2k`（\$0.0315 / 张）及参考图附加费（\$0.0072 / 张）保持不变。
+- `seedream-5.5`, `4k`, `1k`, `1.5k`, `2k`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 - **`vidu-q4-preview`**：扩展至五种视频模式后每秒费率保持不变，参考图片、音频与参考视频均不额外收费。
 - **上游费率同步**：
 
-| 模型系列 | 覆盖数量 | 调整前 | 调整后 | 代表单价（调整后） |
-|---|---|---|---|---|
-| FLUX 图像与视频系列 | 9 款 | 官方 9 折 | **官方原价** | `flux-2-pro` 1MP **\$0.03 / 张**；`flux-3-image` 2K **\$0.10 / 张**；`flux-3-video` HD **\$0.15 / 秒** |
-| Grok 官方语言与媒体系列 | 11 款 | 官方 9 折 | **官方 9.5 折** | `grok-4.5 / 4.6 / 4.7` **\$1.90 / \$5.70**（每百万 Tokens）；`grok-imagine-image` **\$0.019 / 张** |
-
-Claude 全系继续维持官方标价 **8.2 折**，Grok `-rev` 经济版费率保持不变。
+- `-rev`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
-<Update label="2026-12-05" description="39 款模型下调至官网 8.2 折">
-**Claude 全系、GPT-5.4 / 6.x 与 Seedance 调至官网 8.2 折；Veo 3.1 经济版同步下调**
-
+<Update label="2026-12-05" description="39 款模型价格调整">
 WaveAPI 对 **39 款文本与多模态模型**调用单价进行下调（现有 API Key 与模型 ID 无需改动）：
-
-| 模型 ID | 调整前（输入 / 输出，每 1M Tokens） | 调整后（输入 / 输出） | 缓存读取（新） | 相对官方 |
-|---|---|---|---|---|
-| `claude-sonnet-4-6` | \$2.70 / \$13.50 | **\$2.46 / \$12.30** | \$0.246 | 8.2 折 |
-| `claude-opus-4-6` | \$4.50 / \$22.50 | **\$4.10 / \$20.50** | \$0.410 | 8.2 折 |
-| `claude-fable-5.2` | \$2.70 / \$13.50 | **\$2.46 / \$12.30** | \$0.246 | 8.2 折 |
-| `gpt-5.4` | \$2.25 / \$13.50 | **\$2.05 / \$12.30** | \$0.205 | 8.2 折 |
-| `gpt-6.2-sol` | \$1.80 / \$9.00 | **\$1.64 / \$8.20** | \$0.164 | 8.2 折 |
-| `gpt-6.2-astra` | \$7.20 / \$36.00 | **\$6.56 / \$32.80** | \$0.656 | 8.2 折 |
 
 多模态代表模型调价（共覆盖 Seedance 2.0 / 2.5 全系、Nano Banana 官方图像、Kling 3.0 动作控制与 Veo 3.1 经济版）：
 
-| 模型 ID | 计费维度 | 调整前 | 调整后 | 降幅 |
-|---|---|---|---|---|
-| `seedance-2.5` | 720p 默认 / 秒 | \$0.243 | **\$0.2214** | -8.9% |
-| `seedance-2.0-fast` | 720p 默认 / 秒 | \$0.1089 | **\$0.0992** | -8.9% |
-| `gemini-3-pro-image` | 图像输出 / 1M Tokens | \$108.00 | **\$102.00** | -5.6% |
-| `gemini-3.1-flash-image` | 图像输出 / 1M Tokens | \$54.00 | **\$51.00** | -5.6% |
-| `kling-v3-motion-control` | 720p / 1080p 每秒 | \$0.1134 / \$0.1512 | **\$0.1071 / \$0.1428** | -5.6% |
-| `veo3.1-fast-rev` | 720p / 条（经济版） | \$0.675 | **\$0.630** | -6.7% |
-| `veo3.1-quality-rev` | 720p / 条（经济版） | \$5.0625 | **\$4.725** | -6.7% |
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-11-28" description="GLM、Kimi、Step 与 Grok 缓存读取价格">
-以下为每百万缓存命中 Token 的美元价格。未命中的输入 Token 和输出 Token 按对应档位计费。
-
-| 模型 | 常规缓存读取 | 超过 200,000 输入 Token 时的缓存读取 |
-| --- | --- | --- |
-| `glm-5` | $0.18 | — |
-| `glm-5.1`、`glm-5.2` | $0.234 | — |
-| `kimi-k2.6` | $0.144 | — |
-| `kimi-k2.7-code` | $0.171 | — |
-| `step-3.7-flash` | $0.036 | — |
-| `grok-4.20-0309-non-reasoning`、`grok-4.20-0309-reasoning`、`grok-4.3` | \$0.18 | \$0.36 |
-| `grok-4.5` | \$0.27 | \$0.54 |
 
 上述 Grok 模型的长上下文档从 200,001 输入 Token 起生效。达到档位后，该请求的输入、缓存读取和输出均使用长上下文档单价。缓存命中数以 API 返回用量为准。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-11-25" description="Gemini、Seedream 与 Veo 价格">
-- Gemini 3.6 Flash 的输入、缓存读取和输出分别为 \$0.675、\$0.0675、\$3.375 / 百万 Token。
-- Seedream 5.5 的 1K 和 1.5K 为 \$0.018 / 张，2K 为 \$0.0315 / 张，参考图 \$0.0072 / 张。
 - Veo 3.1 Fast 经济版、Quality 经济版与 Lite 的生成任务按 8 个计费秒计算。
 
-| 模型 | 720p / 次 | 1080p / 次 | 4K / 次 |
-| --- | ---: | ---: | ---: |
-| Fast 经济版 | \$0.675 | \$0.84375 | \$2.025 |
-| Quality 经济版 | \$5.0625 | \$5.23125 | \$6.4125 |
-| Lite | \$0.3375 | \$0.50625 | \$1.6875 |
-
 Seedance 2.5 与 Flash 按时长预扣，按实际 Token 结算。费率和档位见 [Seedance 指南](/cn/api-reference/video/seedance)。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-11-13" description="参考图 GIF">
-参考图 GIF 沿用官方版实际分类 token 费率：文本输入 \$4.5、缓存文本 \$1.125、图片输入 \$7.2、缓存图片 \$1.8、图片输出 \$27 / 百万 token。
-
-预扣包含每段动画的提示词、参考图输入与完整拼图输出；成功后按回传总用量退差，不按帧数重复收参考图费。Flare 两段 16 帧 GIF 的验收样本预扣 \$0.221748，最终 \$0.181422；样本金额不是固定售价。
+相关模型与实时美元单价请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-11-13" description="第二批新模型">
-新型号价格：Carbon 输入 / 缓存 / 输出 **\$1.8 / \$0.09 / \$9 每百万 token**；[Omni 1.2 经济版](/cn/api-reference/video/omni/gemini-omni-1-2) 720p **\$0.027/s**；[Kling V4 Flash](/cn/api-reference/video/kling-v4-flash) **\$0.0964287/s**；[Seedream 5.5](/cn/api-reference/image/seedream-5-5) 1K / 1.5K **\$0.014625**、2K **\$0.02559375**，每张参考图 **\$0.00585**。
+- [Omni 1.2 经济版](/cn/api-reference/video/omni/gemini-omni-1-2) · [Kling V4 Flash](/cn/api-reference/video/kling-v4-flash) · [Seedream 5.5](/cn/api-reference/image/seedream-5-5)（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 
-[MiniMax H3](/cn/api-reference/image/minimax-h3) 两款按实际分模态 token 结算，预估张价不是最终账单。
+- [MiniMax H3](/cn/api-reference/image/minimax-h3)（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-11-13" description="缓存价格与图像分辨率更新">
 **DeepSeek V4.1 Flash 缓存降价；GPT Image 2.6 经济版新增 2K / 4K**
 
-- `deepseek-v4.1-flash` 缓存读取价格：每天 UTC 00:00–14:00 为 \$0.005 / 百万 token，其余时段为 \$0.0025 / 百万 token。普通输入、输出价格和峰谷时段不变。
-- `gpt-image-2.6-flare-rev` / `gpt-image-2.6-sunburst-rev`：2K \$0.03375 / 张，4K \$0.045 / 张；1K 仍约 \$0.009564 / 张。画质不加价。
+- `deepseek-v4.1-flash`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
+- `gpt-image-2.6-flare-rev`, `gpt-image-2.6-sunburst-rev`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 - GIF 继续限于 1K 文生图；经济版参考图 GIF、SVG 不在本次开放范围。
 
-新价格仅用于生效后的新请求，已提交任务保留冻结价格。详见 [GPT Image 2.6 经济版](/cn/api-reference/image/gpt-image/gpt-image-2.6-rev) 与 [文本模型总览](/cn/api-reference/text/overview)。
+- [GPT Image 2.6 经济版](/cn/api-reference/image/gpt-image/gpt-image-2.6-rev) · [文本模型总览](/cn/api-reference/text/overview)（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-10-28" description="价格调整与模型上架">
 **Nano Banana 经济版调价；4 个新模型定价**
 
-Nano Banana 经济版当前单价（USD / 张）：
-
-| 模型 | 1K | 2K | 4K |
-|---|---|---|---|
-| `gemini-2.5-flash-image-preview-rev` | $0.012 | — | — |
-| `gemini-3-pro-image-rev` | \$0.03 | \$0.03 | \$0.04 |
-| `gemini-3.1-flash-image-rev` | \$0.015 | \$0.02 | \$0.025 |
-| `gemini-nano-banana-2.1-rev` | \$0.02 | \$0.025 | \$0.03 |
-| `gemini-3.1-flash-lite-image-rev` | $0.012 | — | — |
-
-Nano Banana 2 的 0.5K 档仍为 $0.016875 / 张。官方 token 计费版本不在本次调价范围。
-
-- `flux-3-image-klein`：768sq \$0.0072、1K \$0.0081、1.5K \$0.0099、2K \$0.0126、4K \$0.0324 / 张。
-- `hy-image-v3.5-preview`：1K / 2K \$0.0216、4K \$0.0288 / 张。
-- `kling-v4`：720p / 1080p 普通生成与延长新增片段 \$0.1575 / \$0.23625 每秒；编辑及带视频参考生成 \$0.0945 / \$0.14175 每计费秒，计费秒 = 输出秒 + max(输出秒, 输入计费秒)。输入合计向上取整，封顶 30 秒。省略编辑时长按实际源片预扣与结算。
-- `pixverse-v6-max`：360p / 540p / 720p / 1080p 无声分别 \$0.024 / \$0.036 / \$0.044 / \$0.088 每秒；有声分别 \$0.036 / \$0.044 / \$0.06 / \$0.112 每秒。
+- `flux-3-image-klein`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
+- `hy-image-v3.5-preview`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
+- `kling-v4`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
+- `pixverse-v6-max`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 
 仅对生效后的新调用适用，已提交任务保留冻结费率。实时单价以控制台模型市场为准。
 </Update>
-
-
-<Note>
-本页按时间倒序记录每个模型的上架定价与之后的调价。上架条目列的是该模型**当前**的单价（调价前的历史单价见对应的「价格调整」条目）；已下架的模型照记并标注下架日期。价格调整仅对**调整生效后**的调用计费，历史调用不受影响。各模型实时单价以 [模型总览](/cn/docs/models) 与控制台「模型市场」为准；每次调用的费用字段与单位请按[请求与响应格式](/cn/docs/request-response)及对应端点说明核对。
-</Note>
-
 <Update label="2026-10-18" description="价格调整">
 **GPT Image 经济版 2K / 4K 单价上调**
 
-| 模型 | 2K | 4K |
-|---|---|---|
-| `gpt-image-2-rev` | \$0.01575 → **\$0.016875** | \$0.023625 → **\$0.02475** |
-| `gpt-image-2.5-flare-rev` | \$0.01575 → **\$0.03375** | \$0.023625 → **\$0.045** |
-| `gpt-image-2.5-sunburst-rev` | \$0.01575 → **\$0.03375** | \$0.023625 → **\$0.045** |
-
 按张计费，1K 不变。调整**即日生效**，仅对生效后的调用计费。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-10-18" description="模型上架">
 **`gemini-4-argon` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-4-argon` | 输入 \$1.8 · 输出 \$9 · 缓存读 \$0.09（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-10-10" description="价格调整">
 **`seedance-2.0-mini` 与 `seedance-2.0-fast` 单价上调**
 
 按秒计费，各档调整如下：
 
-| 模型 | 480p | 720p |
-|---|---|---|
-| `seedance-2.0-mini` | \$0.012655 → **\$0.031639** | \$0.027216 → **\$0.06804** |
-| `seedance-2.0-mini` 带参考视频 / 输入视频每秒 | \$0.007593 → **\$0.018983** | \$0.01633 → **\$0.040824** |
-| `seedance-2.0-fast` | \$0.04482 → **\$0.050622** | \$0.0963 → **\$0.108864** |
-| `seedance-2.0-fast` 带参考视频 / 输入视频每秒 | \$0.02664 → **\$0.029831** | \$0.05769 → **\$0.064152** |
-
 调整**即日生效**，仅对生效后的调用计费。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-10-10" description="模型上架">
 **7 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-haiku-5-5` | 输入 \$0.09 · 输出 \$0.45 · 缓存读 \$0.009 · 缓存写 \$0.1125 · 缓存写(1h) \$0.18；输入超过 100K tokens 后输入 \$0.45 · 输出 \$2.25 · 缓存读 \$0.045 · 缓存写 \$0.5625 · 缓存写(1h) \$0.9（每 1M tokens） |
-
 **图片**
-
-| 模型 ID | 单价（USD） |
-|---|---|
-| `flux-3-image` | 按张：768sq \$0.0369 · 1k \$0.0432 · 1.5k \$0.063 · 2k \$0.09 · 4k \$0.5463；参考图不计费 |
-| `gemini-nano-banana-2.1` | 按实际 token 用量：文本输入 \$1.35 · 图片输入 \$1.35 · 文本输出 \$6.75 · 图片输出 \$27（每 1M tokens） |
-| `gemini-nano-banana-2.1-rev` | 按张：1k \$0.0225 · 2k \$0.028125 · 4k \$0.03375 |
-| `mai-image-2.6` | 按实际 token 用量：文本输入 \$4.5 · 图片输入 \$7.2 · 图片输出 \$34.2（每 1M tokens） |
-| `mai-image-2.6-flash` | 按实际 token 用量：文本输入 \$1.575 · 图片输入 \$2.25 · 图片输出 \$17.1（每 1M tokens） |
 
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `vidu-q4-preview` | 按秒：540p \$0.0504 · 720p \$0.1026 · 1080p \$0.108 · 2k \$0.171 · 4k \$0.351/秒，有声与无声同价；参考图与参考音频不计费 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-09-30" description="价格调整">
 **`gpt-6-sol` 长上下文档输出单价上调**
 
-| 模型 | 调整 |
-|---|---|
-| `gpt-6-sol` | 输入超过 272K tokens 后的输出：\$15 → **\$15.75**（每 1M tokens） |
-
 其余单价不变。调整**即日生效**，仅对生效后的调用计费。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-09-30" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-sonnet-5-5` | 输入 \$1.8 · 输出 \$9 · 缓存读 \$0.18 · 缓存写 \$2.25 · 缓存写(1h) \$3.6（每 1M tokens） |
-| `gpt-6.1-sol` | 输入 \$1.8 · 输出 \$9 · 缓存读 \$0.18 · 缓存写 \$2.25；输入超过 272K tokens 后输入 \$3.6 / 输出 \$15.75（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-09-24" description="模型上架">
 **`minimax-h3-max` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `minimax-h3-max` | 按秒：480p \$0.045 · 768p \$0.072 · 1080p \$0.144/秒，带参考同价；参考视频每秒 480p \$0.04977 · 768p \$0.1287 · 1080p \$0.13428；参考图前 2 张不收费，第 3 张起 \$0.0666 / 张 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-09-24" description="价格调整">
 **视频：Veo / Kling 4K、Grok 视频编辑、Wan 3.0 输入视频计价；PixVerse、Seedance、Hailuo、Vidu 调价**
 
 **新增档位**
 
-| 模型 | 新增单价 |
-|---|---|
-| `veo3.1-fast` | 按秒：4K \$0.225 · 4K 有声 \$0.27 |
-| `veo3.1-quality` | 按秒：4K \$0.36 · 4K 有声 \$0.54 |
-| `veo3.1-lite` | 整片：4K \$0.64125 |
-| `veo3.1-fast-rev` | 整片：4K \$0.72 |
-| `veo3.1-quality-rev` | 整片：4K \$1.6875 |
-| `kling-v3` | 按秒：4K / 4K 有声 \$0.48213 |
-| `kling-v3-omni` | 按秒：4K / 4K 有声 / 4K 带参考视频 \$0.48213 |
-| `grok-imagine-video` | `edit`：输出 \$0.063/秒 + 源视频 \$0.009/秒（480p / 720p 同价） |
-| `wan3.0-video` | 输入视频每秒：480p \$0.045 · 720p \$0.09 · 1080p \$0.18 |
-| `wan3.0-video-prime` | 输入视频每秒：480p \$0.0612 · 720p \$0.126 · 1080p \$0.252 |
-
 **PixVerse V6**（按秒，上调）
-
-| 档位 | 无声 | 有声 |
-|---|---|---|
-| 360p | \$0.018 → **\$0.0225** | \$0.027 → **\$0.0315** |
-| 540p | \$0.027 → **\$0.0315** | \$0.036 → **\$0.0405** |
-| 720p | \$0.036 → **\$0.0405** | \$0.045 → **\$0.054** |
-| 1080p | \$0.072 → **\$0.081** | \$0.09 → **\$0.1035** |
 
 **Seedance**（按秒）
 
-| 模型 | 480p | 720p | 1080p | 4K |
-|---|---|---|---|---|
-| `seedance-1.0-pro` | \$0.0216 → **\$0.02187** | \$0.0468 → **\$0.046332** | \$0.1044 → **\$0.11016** | — |
-| `seedance-1.0-pro-fast` | \$0.009 → **\$0.0099** | \$0.02 → **\$0.0225** | \$0.0432 → **\$0.044064** | — |
-| `seedance-1.5-pro`（有声 / 无声同价） | \$0.0216 → **\$0.021695** | \$0.0468 → **\$0.046656** | \$0.116 → **\$0.1215** | — |
-| `seedance-2.0` | \$0.07 → **\$0.07425** | \$0.15 → **\$0.15975** | \$0.37 → **\$0.3987** | \$0.78 → **\$0.81225** |
-| `seedance-2.0-fast` | \$0.0405 → **\$0.04482** | \$0.09 → **\$0.0963** | — | — |
-| `seedance-2.0-mini` | \$0.0144 → **\$0.012655** | \$0.0288 → **\$0.027216** | — | — |
-| `seedance-2.0-mini` 带参考视频 / 输入视频每秒 | \$0.0072 → **\$0.007593** | \$0.01557 → **\$0.01633** | — | — |
-| `seedance-2.5` | \$0.103 → **\$0.10809** | \$0.231 → **\$0.243** | \$0.409 → **\$0.511758** | — |
-| `seedance-2.5` 带参考视频 / 输入视频每秒 | \$0.072 → **\$0.0648** | — | \$0.25866 → **\$0.30618** | — |
-
-`seedance-2.5` 的输入视频计费秒数不低于输出秒数的 0.75 倍。
-
 **Hailuo**（按秒改为按整片）
 
-| 模型 | 档位 | 原价（折合整片） | 新价（整片） |
-|---|---|---|---|
-| `minimax-hailuo-02` | 512p 5 秒 | \$0.0585 | **\$0.09** |
-| | 512p 10 秒 | \$0.117 | **\$0.135** |
-| | 768p 5 秒 | \$0.225 | **\$0.252** |
-| | 768p 10 秒 | \$0.45 | **\$0.504** |
-| | 1080p 5 秒 | \$0.45 | **\$0.441** |
-| `minimax-hailuo-2.3` | 768p 6 秒 | \$0.3294 | **\$0.3294** |
-| | 768p 10 秒 | \$0.549 | **\$0.504** |
-| | 1080p 6 秒 | \$0.486 | **\$0.441** |
-| `minimax-hailuo-2.3-fast` | 768p 6 秒 | \$0.1674 | **\$0.171** |
-| | 768p 10 秒 | \$0.279 | **\$0.288** |
-| | 1080p 6 秒 | \$0.2862 | **\$0.297** |
-
 **Vidu**（按秒，下调）
-
-| 模型 | 720p | 1080p |
-|---|---|---|
-| `vidu-q3-mix` | \$0.1125 → **\$0.108** | \$0.135 → **\$0.1305** |
-| `vidu-q3-turbo` | \$0.054 → **\$0.0495** | \$0.063 → **\$0.0585** |
 
 **Wan**
 
@@ -381,176 +176,94 @@ Nano Banana 2 的 0.5K 档仍为 $0.016875 / 张。官方 token 计费版本不�
 `seedance-2.5`、`wan3.0-video`、`wan3.0-video-prime`、`grok-imagine-video` 提交时按请求参数冻结，任务完成后按实际生成结果结算，多冻结的部分退回。
 
 调整**即日生效**，仅对生效后的调用计费。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-09-24" description="模型上架">
 **`seedream-5.0-flash` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedream-5.0-flash` | 按张：\$0.0162（1k / 1.5k / 2k 同价，参考图不另收） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-09-23" description="价格调整">
 **视频：SkyReels 默认分辨率计价、Wan 2.7 视频编辑计源视频秒数、Grok Imagine Video 参考图计费**
 
-| 模型 | 调整 |
-|---|---|
-| `skyreels-v4-fast` / `skyreels-v4-std` | 不传 `resolution` 时按 **`1080p`** 档计费（与实际出片分辨率一致），此前按 `720p` 档计。带参考视频时需显式传 `480p` 或 `720p` |
-| `wan2.7-videoedit` | 源视频的秒数**另计一笔**：`720p` \$0.09 / 秒、`1080p` \$0.135 / 秒，输出秒数照常计（最低 6 秒）。与 2026-09-04 公布的「参考视频秒数 + 输出秒数」口径一致 |
-| `grok-imagine-video` | 参考图按张计费：**\$0.0018 / 张** |
-
 调整**即日生效**，仅对生效后的调用计费。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-09-23" description="价格调整">
 **图像：两条经济线下调；多张输出按实际返回张数结算**
-
-| 模型 | 调整 |
-|---|---|
-| `gemini-3.1-flash-lite-image-rev` | `1k` \$0.015626 → **\$0.0140625** / 张 |
-| `grok-imagine-image-2.0-rev` | \$0.01875 → **\$0.016875** / 张 |
-| `grok-imagine-image-2.0` | 参考图 \$0.009 / 张改为**每次请求只计一次**，不再随出图张数重复 |
 
 一次请求出多张图时（`n` 大于 1），按**实际返回的张数**结算；返回少于 `n` 张时，多冻结的部分在任务完成时退回。
 
 调整**即日生效**，仅对生效后的调用计费。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-09-23" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-image-2.5-flare-rev` | 按张：1k \$0.0095625 · 2k \$0.01575 · 4k \$0.023625 |
-| `gpt-image-2.5-sunburst-rev` | 按张：1k \$0.0095625 · 2k \$0.01575 · 4k \$0.023625 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-09-23" description="价格调整">
 **`qwen3.8-max` 开放显式缓存**
 
-请求里可以用 `cache_control` 标出可复用的前缀（此前返回 400）。写入按缓存写入价 \$1.8567、命中按缓存读价 \$0.1854 结算（每 1M tokens）；输入、输出与自动缓存命中的单价不变。
+- `cache_control`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-09-23" description="价格调整">
 **13 个 OpenAI 模型的缓存命中改按缓存读价结算**
 
 命中自动缓存的输入 token 此前按普通输入价计费，现改按缓存读价结算；输入、输出单价不变。各模型缓存读单价（每 1M tokens）：
 
-| 模型 | 缓存读 |
-|---|---|
-| `gpt-5.4-mini` | \$0.0675 |
-| `gpt-5.4-nano` | \$0.018 |
-| `gpt-5.2` | \$0.1575 |
-| `gpt-5.1` | \$0.1125 |
-| `gpt-5` | \$0.1125 |
-| `gpt-5-mini` | \$0.0225 |
-| `gpt-5-nano` | \$0.0045 |
-| `gpt-4.1` | \$0.45 |
-| `gpt-4.1-mini` | \$0.09 |
-| `gpt-4.1-nano` | \$0.0225 |
-| `o4-mini` | \$0.2475 |
-| `o3-mini` | \$0.495 |
-| `o1` | \$6.75 |
-
 命中的 token 数见响应 `usage.prompt_tokens_details.cached_tokens`。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-09-23" description="模型上架">
 **10 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-opus-5-5` | 输入 \$3.6 · 输出 \$18 · 缓存读 \$0.18 · 缓存写 \$4.5 · 缓存写(1h) \$7.2（每 1M tokens） |
-| `glm-5.3` | 输入 \$1.26 · 输出 \$3.96 · 缓存读 \$0.234（每 1M tokens） |
-| `gpt-6-luna` | 输入 \$0.09 · 输出 \$0.45 · 缓存读 \$0.009 · 缓存写 \$0.1125；输入超过 272K tokens 后输入 \$0.18 / 输出 \$0.675（每 1M tokens） |
-| `gpt-6-sol` | 输入 \$1.8 · 输出 \$9 · 缓存读 \$0.18 · 缓存写 \$2.25；输入超过 272K tokens 后输入 \$3.6 / 输出 \$15.75（每 1M tokens） |
-| `grok-4.7` | 输入 \$1.8 · 输出 \$5.4 · 缓存读 \$0.45；输入超过 200K tokens 后输入 \$3.6 / 输出 \$10.8（每 1M tokens） |
-| `qwen3.7-flash` | 输入 \$0.0252 · 输出 \$0.099 · 缓存读 \$0.0054 · 缓存写 \$0.0306；输入超过 32K tokens 后输入 \$0.0747 / 输出 \$0.297（每 1M tokens） |
-| `qwen3.8-2.4t-a95b` | 输入 \$1.485 · 输出 \$4.4559 · 缓存读 \$0.1854 · 缓存写 \$1.8567（每 1M tokens） |
-| `qwen3.8-27b` | 输入 \$0.3816 · 输出 \$1.5264 · 缓存读 \$0.0765 · 缓存写 \$0.477（每 1M tokens） |
-| `qwen3.8-flash` | 输入 \$0.1017 · 输出 \$0.3438 · 缓存读 \$0.0126 · 缓存写 \$0.1593（每 1M tokens） |
-| `qwen3.8-max-0902` | 输入 \$1.485 · 输出 \$4.4559 · 缓存读 \$0.1854 · 缓存写 \$1.8567（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-09-19" description="价格调整">
 **DeepSeek V4 三个模型重定时段价；时段表由三档改为两档**
 
 时段表改为与上游结算时段一致：每天 00:00–14:00 UTC 为高价档，14:00–24:00 UTC 为低价档（北京时间加 8 小时）。原先「工作日 01:00–04:00、06:00–10:00 为高价档、其余时段更便宜」的划分不再使用。各时段单价（每 1M tokens，输入 / 缓存读 / 输出）：
 
-| 模型 | 每天 00:00–14:00 | 每天 14:00–24:00 |
-|---|---|---|
-| `deepseek-v4-pro` | \$1.1314 / \$0.2263 / \$3.3943 | \$0.5657 / \$0.1131 / \$1.6971 |
-| `deepseek-v4.1-flash` | \$0.2514 / \$0.0251 / \$1.0057 | \$0.1257 / \$0.0126 / \$0.5029 |
-| `deepseek-v4-flash` | \$0.3771 / \$0.0754 / \$1.1314 | \$0.1886 / \$0.0377 / \$0.5657 |
-
-三个模型各时段单价均有上调，其中缓存命中价上调幅度最大，但仍明显低于同档输入价。完整时段价表见 `GET /v1/models` 返回的 `price_config.text_schedule`，也是结算依据。
+- `price_config.text_schedule`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-09-17" description="价格调整">
 **DeepSeek V4 Flash 按新官方价下调**
 
 DeepSeek 已退役 V4-Flash，`deepseek-v4-flash` 的请求由 V4.1-Flash 承接、按 Flash 价计费，时段价随之下调（每 1M tokens，输入 / 缓存读 / 输出）：
 
-| 时段（UTC） | 调整 |
-|---|---|
-| 工作日 01:00–04:00、06:00–10:00 | \$0.396 / \$0.014 / \$1.188 → **\$0.30 / \$0.006 / \$1.08** |
-| 工作日 00:00–01:00、04:00–06:00、10:00–14:00，周末 00:00–14:00 | \$0.22 / \$0.007 / \$0.66 → **\$0.15 / \$0.003 / \$0.60** |
-| 其余时段 | \$0.198 / \$0.007 / \$0.594 → **\$0.15 / \$0.003 / \$0.54** |
-
-`deepseek-v4-pro` 价格不变。新上架的 `deepseek-v4.1-flash` 同样按时段计价，完整时段价表见 `GET /v1/models` 返回的 `price_config.text_schedule`。
+- `deepseek-v4-pro`, `deepseek-v4.1-flash`, `price_config.text_schedule`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-09-08" description="模型上架">
 **3 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-fable-5-1` | 输入 \$9 · 输出 \$45 · 缓存读 \$0.225 · 缓存写 \$11.25 · 缓存写(1h) \$18（每 1M tokens） |
-| `gemini-3.8-flash` | 输入 \$0.675 · 输出 \$3.375 · 缓存读 \$0.0675（每 1M tokens） |
-| `gpt-6-astra` | 输入 \$9 · 输出 \$45 · 缓存读 \$0.9 · 缓存写 \$11.25；输入超过 272K tokens 后输入 \$18 / 输出 \$67.5（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-09-07" description="价格调整">
 **音频两项下调；Kling 3.0 Turbo 与 Nano Banana 经济版按官方价重定**
 
-| 模型 | 调整 |
-|---|---|
-| `whisper-1` | \$0.03 → **\$0.0271** / 分钟（按实际进货价重算，下调） |
-| `gpt-4o-mini-tts` | \$13.5 → **\$2.25** / 百万字符（上游按文本 token 结算，按实际成本重定，下调） |
-| `kling-3.0-turbo` | 720p \$0.112 → **\$0.1287** / 秒，1080p \$0.14 → **\$0.1611** / 秒（对齐官方基准价 × 0.9） |
-| `gemini-3-pro-image-rev` | `1k` / `2k` \$0.0375 → **\$0.03375** / 张，新增 `4k` **\$0.045** / 张 |
-| `gemini-3.1-flash-image-rev` | 按官方价 × 0.9 重定：`0.5k` / `1k` **\$0.016875**、`2k` **\$0.0225**、`4k` **\$0.028125** / 张 |
-| `gemini-3.1-flash-lite-image-rev` | `1k` **\$0.015626** / 张 |
-
 调整**即日生效**，仅对生效后的调用计费。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-09-04" description="价格调整">
 **参考视频计费按厂商口径重算;gpt-image 缺省画质;FLUX.2 参考图按像素档**
 
 此前带参考视频的任务统一按「输出秒数 × 2 倍单价」折算,与上游实际收法对不上。现按各厂商真实口径重算,分四类:
 
-| 口径 | 适用 | 算法 |
-|---|---|---|
-| 参考秒数计入、换参考档 | Seedance 2.x、Wan 2.7 R2V / VideoEdit | (参考视频秒数 + 输出秒数) × **参考视频档**单价 |
-| 参考秒数计入、不换档 | MiniMax H3 / H3-Max / H3-Regeneration | (参考视频秒数 + 输出秒数) × 同档单价 |
-| 只换档、参考秒数不计 | Kling Omni / Video-O1、SkyReels V4 | 输出秒数 × **参考视频档**单价 |
-| 只计参考秒、不收整片价 | Omni-Flash-Ext | 参考视频秒数 × 每秒单价(720p / 1080p \$0.09,4K \$0.27);整片价不收 |
-
 Kling 两个 `*-motion-control` 的参考视频不另计费,输出时长等于参考视频时长,`720P` 按标准档、`1080P` 按专业档计。
 
-**本次为降价的**:`seedance-2.0` 系带参考视频(480p 每秒 \$0.082 → **\$0.045**,其余档同比例下调,参考视频档单价低于文生档)、Kling `motion-control` 720P 档。
+- `seedance-2.0`, `motion-control`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 
 另外两项:
 
@@ -559,90 +272,54 @@ Kling 两个 `*-motion-control` 的参考视频不另计费,输出时长等于�
 
 调整**即日生效**,仅对生效后的调用计费。实时单价以 [Explore](https://wave.qingbo.ai/explore) 与控制台「模型市场」为准,`POST https://wave.qingbo.ai/api/qingbo/portal/quote` 传 `video_urls` / `image_urls` 可预估。
 </Update>
-
 <Update label="2026-09-03" description="价格调整">
 **whisper-1 调价**
 
-`whisper-1`：\$0.0054 → **\$0.03** / 分钟（按秒计，向上取整到秒）。上游对 whisper-1 的计费口径高于 OpenAI 刊例，按规则对齐进货价；需要更低成本的转写请用 `gpt-4o-mini-transcribe`（\$0.0027 / 分钟）或 `gpt-4o-transcribe`（\$0.0054 / 分钟），两者识别质量也更好。即日生效。
+- `whisper-1`, `gpt-4o-mini-transcribe`, `gpt-4o-transcribe`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-09-03" description="价格调整">
 **FLUX.2 三档按像素档位重新对齐；Seedream 5.0 Lite 调价**
 
 FLUX.2 上游按**百万像素（MP）档位**计费，`1K`（1024×1024 ≈ 1.05 MP）实际落在 2 MP 档，此前按 1 MP 档定价偏低，今起对齐：
 
-| 模型 | `1K` | `2K` | 参考图 / 张 |
-|---|---|---|---|
-| `flux-2-pro` | \$0.027 → **\$0.0405** | \$0.0675（不变） | \$0.0135 → **\$0.027** |
-| `flux-2-flex` | \$0.045 → **\$0.09** | \$0.18（不变） | \$0.045 → **\$0.09** |
-| `flux-2-max` | \$0.063 → **\$0.09** | \$0.144（不变） | \$0.027 → **\$0.054** |
-
-`seedream-5.0-lite`：\$0.028286 → **\$0.035** / 张（上游刊例无折扣，按规则上调）。
+- `seedream-5.0-lite`（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 
 `seedream-4.5` 不再提供 `1K`（上游只收 2K / 4K）；`imagen-4.0` 下架（上游已不可用）。调整**即日生效**。
 </Update>
-
 <Update label="2026-09-03" description="模型上架">
 **2 个模型上架 · 定价**
 
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-omni-1.1-flash` | 按秒：360p \$0.0333 · 720p \$0.099 · 1080p \$0.1485 · 4k \$0.297/秒 |
-| `omni-flash-ext` | 整片：360p 4s \$0.16875 · 360p 6s \$0.19687 · 360p 8s \$0.225 · 360p 10s \$0.25312 · 720p 4s \$0.28125 · 720p 6s \$0.3375 · 720p 8s \$0.39375 · 720p 10s \$0.45；参考视频每秒 360p \$0.045 · 720p \$0.09 · 1080p \$0.09 · 4k \$0.27 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-09-02" description="计费口径">
 **图像模型参考图改为「按张」计费**
 
 以下模型的参考图（`image_urls`）从今天起**每张单独加价**，与厂商官方口径一致（此前部分模型不收、部分按档位上界收）：
 
-| 模型 | 参考图单价 / 张 |
-|---|---|
-| `seedream-5.0-pro` | $0.002571 |
-| `qwen-image-3.0` / `qwen-image-3.0-pro` | $0.002571 |
-| `grok-imagine-image` | $0.0018 |
-| `grok-imagine-image-quality` / `grok-imagine-image-2.0` | $0.009 |
-| `flux-2-pro` / `flux-2-max` / `flux-2-flex` | \$0.0135 / \$0.027 / \$0.045（同时开放最多 8 张参考图） |
-| `gpt-image-2` / `gpt-image-1.5` | $0.0025（此前 gpt-image-2 按 1-3 张 / 4 张以上两档收，改为逐张） |
-| `gpt-image-1` | $0.0031 |
-
 单次费用 = 输出档位价 + 参考图张数 × 单价；不传参考图不受影响。Seedream 4.x / 5.0-lite、Qwen Image 2.0、Wan 2.7 Image、Nano Banana 系列参考图不加价。实时单价以 [Explore](https://wave.qingbo.ai/explore) 与控制台「模型市场」为准，`POST https://wave.qingbo.ai/api/qingbo/portal/quote` 传 `image_urls` 可预估。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-09-02" description="价格调整">
 **Nano Banana Pro / Nano Banana 2 标准档降价**
 
 上游标准档（`-rev`）刊例下调，同步下调：
 
-| 模型 | 1K / 2K | 4K |
-|---|---|---|
-| `gemini-3-pro-image-preview-rev`（Nano Banana Pro 标准档） | \$0.045 → **\$0.03375** | \$0.073125 → **\$0.045** |
-| `gemini-3.1-flash-image-preview-rev`（Nano Banana 2 标准档） | 1K \$0.03375 → **\$0.016875**，2K \$0.045 → **\$0.0225** | \$0.0675 → **\$0.028125** |
-
 官方直连档（不带 `-rev`）价格不变。调整**即日生效**。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-09-02" description="价格调整">
 **文本模型价格对齐厂商官方刊例；补齐长上下文分档**
 
 本批接入新文本模型时，对存量文本组逐一与厂商官网刊例交叉核对：
 
-| 模型 | 变化 |
-|---|---|
-| `glm-5.1` / `glm-4.6` | 此前参考价取自上游换算值偏低，现按 Z.ai 官方美元刊例重新定价（**上调**） |
-| `minimax-m2.1` | 按 MiniMax 官方 legacy 档统一（微调上调） |
-| `kimi-k2` | 输入单价此前高于官方参考价，**下调**至 0.9 × 参考价 |
-| `deepseek-r1-0528` / `deepseek-v3.2` / `deepseek-v3.2-exp` | 输出单价统一到 0.9 × 参考价（r1-0528 **下调**，v3.2 两档小幅上调） |
-| GPT-5.6 Sol / Terra / Luna、GPT-5.5、GPT-5.4、GPT-5.4 Pro | **新增 >272K 输入的长上下文档**（与 OpenAI 官方一致；此前超长请求按标准价计） |
-| Gemini 3.1 Pro / 3 Pro / 2.5 Pro | **新增 >200K 输入的长上下文档**（与 Google 官方一致） |
-| `kimi-k3` / `claude-sonnet-5` | 新增缓存命中单价（缓存命中的输入按更低单价计费） |
-
 调整**即日生效**，仅对生效后的调用计费。实时单价以 [Explore](https://wave.qingbo.ai/explore) 与控制台「模型市场」为准。
-</Update>
 
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
+</Update>
 <Update label="2026-09-02" description="价格调整">
 **存量模型价格对齐厂商官方刊例(含上调与下调)**
 
@@ -657,176 +334,99 @@ FLUX.2 上游按**百万像素（MP）档位**计费，`1K`（1024×1024 ≈ 1.0
 | `wan2.6` / `wan2.7` / `wan2.7-r2v` / `wan2.7-videoedit` / `wan2.5-preview` | 各档同步阿里云百炼刊例;视频编辑 / 参考生视频按 2× 单价 |
 | `minimax-h3` | 各档同步 MiniMax 官方价目 |
 
-调整**即日生效**,仅对生效后的调用计费。实时单价以 [模型总览](/cn/docs/models) 与控制台「模型市场」为准。
+- [模型总览](/cn/docs/models)（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-09-01" description="模型上架">
 **`midjourney` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `midjourney` | 按张：imagine \$0.05067 · upscale \$0.06192 · variation \$0.06192 · high-variation \$0.06192 · low-variation \$0.06192 · reroll \$0.06192 · 其余动作 \$0.05067–\$0.06192 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-08-27" description="模型上架">
 **`suno` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `suno` | 按次：generate \$0.05625 · extend \$0.05625 · cover \$0.05625 · lyrics \$0.009 · stems \$0.1125 · inspo \$0.0765 · download \$0.0018 · 其余动作 \$0.0009–\$0.27 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-08-20" description="模型上架">
 **`gemini-3.7-flash` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3.7-flash` | 输入 \$0.675 · 输出 \$3.375 · 缓存读 \$0.0675（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-08-19" description="模型上架">
 **`grok-4.6` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-4.6` | 输入 \$1.8 · 输出 \$5.4 · 缓存读 \$0.45；输入超过 200K tokens 后输入 \$3.6 / 输出 \$10.8（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-08-14" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-imagine-image-2.0` | 按张：1k \$0.054 · 2k \$0.072；参考图 \$0.009 / 张 |
-| `grok-imagine-image-2.0-rev` | 按张：\$0.01688 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-08-13" description="模型上架">
 **`wan3.0-video` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `wan3.0-video` | 按秒：480p \$0.045 · 720p \$0.09 · 1080p \$0.18/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-08-11" description="模型上架">
 **3 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `qwen-image-3.0` | 按张：1k \$0.02228 · 2k \$0.02228；参考图 \$0.00248 / 张 |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `flux-3-video` | 按秒：带参考视频 fhd \$0.477 · hd \$0.369/秒 |
-| `flux-3-video-draft` | 按秒：带参考视频 hd \$0.108/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-08-10" description="模型上架">
 **`qwen3.8-max` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `qwen3.8-max` | 输入 \$1.485 · 输出 \$4.4559 · 缓存读 \$0.1854 · 缓存写 \$1.8567（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-08-07" description="模型上架">
 **4 个模型上架 · 定价**
 
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `minimax-h3` | 按秒：768p \$0.072 · 2k \$0.117/秒；带参考视频 768p \$0.072 · 2k \$0.117/秒；参考视频每秒 768p \$0.072 · 2k \$0.117；参考图第 5 张起 \$0.036 / 张 |
-| `minimax-h3-context-ir`（已下架） | 输入 \$0.87 · 输出 \$3.45（每 1M tokens） |
-| `minimax-h3-regeneration` | 按秒：2k \$0.045/秒；带参考视频 2k \$0.045/秒；参考视频每秒 2k \$0.045；参考图第 5 张起 \$0.0225 / 张 |
-| `seedance-2.5` | 按秒：480p \$0.103 · 720p \$0.231 · 1080p \$0.409/秒；带参考视频 480p \$0.072 · 720p \$0.1458 · 1080p \$0.25866/秒；参考视频每秒 480p \$0.072 · 720p \$0.1458 · 1080p \$0.25866 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-07-31" description="模型上架">
 **`claude-opus-5` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-opus-5` | 输入 \$4.5 · 输出 \$22.5 · 缓存读 \$0.45 · 缓存写 \$5.625 · 缓存写(1h) \$9（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-07-28" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3.5-flash-lite` | 输入 \$0.27 · 输出 \$2.25（每 1M tokens） |
-| `gemini-3.6-flash` | 输入 \$1.35 · 输出 \$6.75 · 缓存读 \$0.135（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-07-27" description="模型上架">
 **`qwen-image-3.0-pro` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `qwen-image-3.0-pro` | 按张：1k \$0.03094 · 2k \$0.06188；参考图 \$0.00248 / 张 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-07-23" description="模型上架">
 **`kimi-k3` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kimi-k3` | 输入 \$2.7 · 输出 \$13.5 · 缓存读 \$0.27（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-07-16" description="模型上架">
 **3 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5.6-luna` | 输入 \$0.18 · 输出 \$1.08 · 缓存读 \$0.018 · 缓存写 \$0.225；输入超过 272K tokens 后输入 \$0.36 / 输出 \$1.62（每 1M tokens） |
-| `gpt-5.6-sol` | 输入 \$3.6 · 输出 \$18 · 缓存读 \$0.36 · 缓存写 \$4.5；输入超过 272K tokens 后输入 \$7.2 / 输出 \$27（每 1M tokens） |
-| `gpt-5.6-terra` | 输入 \$1.8 · 输出 \$10.8 · 缓存读 \$0.18 · 缓存写 \$2.25；输入超过 272K tokens 后输入 \$3.6 / 输出 \$16.2（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-07-15" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-4.5` | 输入 \$1.8 · 输出 \$5.4；输入超过 200K tokens 后输入 \$3.6 / 输出 \$10.8（每 1M tokens） |
-
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedream-5.0-pro` | 按张：1k \$0.0405 · 2k \$0.081 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-07-11" description="价格调整">
 **部分图像 / 视频模型价格同步官方**
 
@@ -840,1223 +440,667 @@ FLUX.2 上游按**百万像素（MP）档位**计费，`1K`（1024×1024 ≈ 1.0
 | `veo3.1-fast` | 各档单价下调 |
 | `omni-flash-ext` | 改为按 **分辨率 × 时长** 分档计价,详见下方「模型动态」 |
 
-调整**即日生效**,仅对生效后的调用计费。各档实时单价以 [模型总览](/cn/docs/models) 与控制台「模型市场」为准。
+- [模型总览](/cn/docs/models)（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-07-07" description="模型上架">
 **4 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-sonnet-5` | 输入 \$1.8 · 输出 \$9 · 缓存读 \$0.18 · 缓存写 \$2.25 · 缓存写(1h) \$3.6（每 1M tokens） |
-
 **图像**
-
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3.1-flash-lite-image` | 按实际 token 用量：图片输入 \$0.225 · 图片输出 \$27 · 文本输入 \$0.225 · 文本输出 \$1.35（每 1M tokens） |
-| `gemini-3.1-flash-lite-image-rev` | 按张：1k \$0.01406 |
 
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-omni-flash-preview` | 按秒：720p \$0.099/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-29" description="模型上架">
 **`happyhorse-1.1` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `happyhorse-1.1` | 按秒：720p \$0.14625 · 1080p \$0.1935/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-24" description="价格调整">
 **Seedance 2.0 价格同步官方**
 
-- `seedance-2.0` 单价已同步官方价，新增的 **4K** 档同步上线计费。具体以 [模型总览](/cn/docs/models) 与控制台「模型市场」展示的最新价格为准。
+- `seedance-2.0` · [模型总览](/cn/docs/models)（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-06-24" description="模型上架">
 **`kling-3.0-turbo` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kling-3.0-turbo` | 按秒：720p \$0.1287 · 1080p \$0.1611/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-23" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `glm-5.2` | 输入 \$1.26 · 输出 \$3.96（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedance-2.0-mini` | 按秒：480p \$0.0144 · 720p \$0.0288/秒；带参考视频 480p \$0.0072 · 720p \$0.01557/秒；参考视频每秒 480p \$0.0072 · 720p \$0.01557 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-22" description="模型上架">
 **`kimi-k2.7-code-highspeed` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kimi-k2.7-code-highspeed` | 输入 \$1.71 · 输出 \$7.2（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-19" description="模型上架">
 **`kimi-k2.7-code` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kimi-k2.7-code` | 输入 \$0.855 · 输出 \$3.6（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-17" description="价格调整">
 **部分视频模型价格同步**
 
-- 部分视频模型的单价已按官方价同步微调，具体以 [模型总览](/cn/docs/models) 与控制台「模型市场」展示的最新价格为准。
+- [模型总览](/cn/docs/models)（实时单价见[定价页](https://wave.qingbo.ai/pricing)）
 </Update>
-
 <Update label="2026-06-16" description="模型上架">
 **`claude-fable-5` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-fable-5` | 输入 \$9 · 输出 \$45 · 缓存读 \$0.9 · 缓存写 \$11.25 · 缓存写(1h) \$18（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-08" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `minimax-m3` | 输入 \$0.27 · 输出 \$1.08（每 1M tokens） |
-| `qwen3.7-plus` | 输入 \$0.2208 · 输出 \$0.8808；输入超过 256K tokens 后输入 \$0.59472 / 输出 \$2.37672（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-06" description="模型上架">
 **4 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-imagine-1.5-edit-rev` | 按张：\$0.01688 |
-| `grok-imagine-1.5-rev` | 按张：\$0.01688 |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-imagine-video-1.5` | 按秒：480p \$0.072 · 720p \$0.126 · 1080p \$0.225/秒；参考图第 0 张起 \$0.009 / 张 |
-| `grok-imagine-video-1.5-rev` | 按秒：480p \$0.01148 · 720p \$0.02151/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-05" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-build-0.1` | 输入 \$0.9 · 输出 \$1.8；输入超过 200K tokens 后输入 \$1.8 / 输出 \$3.6（每 1M tokens） |
-| `step-3.7-flash` | 输入 \$0.18 · 输出 \$1.035（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-06-04" description="模型上架">
 **`claude-opus-4-8` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-opus-4-8` | 输入 \$4.5 · 输出 \$22.5（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-05-28" description="模型上架">
 **`qwen3.7-max` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `qwen3.7-max` | 输入 \$1.485 · 输出 \$4.4559（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-05-26" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3.5-flash` | 输入 \$1.35 · 输出 \$8.1（每 1M tokens） |
-| `gemini-flash-latest`（已下架） | 输入 \$1.35 · 输出 \$8.1（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-05-07" description="模型上架">
 **`grok-4.3` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-4.3` | 输入 \$1.125 · 输出 \$2.25；输入超过 200K tokens 后输入 \$2.25 / 输出 \$4.5（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-05-04" description="模型上架">
 **`happyhorse-1.0` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `happyhorse-1.0` | 按秒：720p \$0.14625 · 1080p \$0.25875/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-05-01" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `deepseek-v4-flash` | （每 1M tokens） |
-| `deepseek-v4-pro` | （每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-30" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5.5` | 输入 \$4.5 · 输出 \$27 · 缓存读 \$0.45；输入超过 272K tokens 后输入 \$9 / 输出 \$40.5（每 1M tokens） |
-| `mimo-v2.5-pro` | 输入 \$0.3915 · 输出 \$0.783（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-28" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-image-2` | 按实际 token 用量：缓存image输入 \$1.8 · 缓存文本输入 \$1.125 · 图片输入 \$7.2 · 图片输出 \$27 · 文本输入 \$4.5（每 1M tokens） |
-| `gpt-image-2-rev` | 按张：1k \$0.00956 · 2k \$0.01575 · 4k \$0.02363 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-27" description="模型上架">
 **`kimi-k2.6` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kimi-k2.6` | 输入 \$0.855 · 输出 \$3.6（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-25" description="模型上架">
 **`flow-music` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `flow-music` | 按次：generate \$0.0675 · extend \$0.0675 · cover \$0.0675 · lyrics \$0.0225 · stems \$0.0675 · 其余动作 \$0.01125–\$0.0675 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-23" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-opus-4-7` | 输入 \$4.5 · 输出 \$22.5（每 1M tokens） |
-| `qwen3.6-flash` | 输入 \$0.1485 · 输出 \$0.891；输入超过 256K tokens 后输入 \$0.594 / 输出 \$3.5649（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-20" description="模型上架">
 **2 个模型上架 · 定价**
 
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `vidu-q3` | 按秒：540p \$0.045 · 720p \$0.09 · 1080p \$0.1125/秒 |
-| `vidu-q3-mix` | 按秒：720p \$0.1125 · 1080p \$0.135/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-14" description="模型上架">
 **`glm-5.1` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `glm-5.1` | 输入 \$1.26 · 输出 \$3.96（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-10" description="模型上架">
 **4 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-imagine-image-quality` | 按张：1k \$0.045 · 2k \$0.063；参考图 \$0.009 / 张 |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `wan2.7` | 按秒：720p \$0.09 · 1080p \$0.135/秒；带参考视频 720p \$0.09 · 1080p \$0.135/秒；参考视频每秒 720p \$0.09 · 1080p \$0.135 |
-| `wan2.7-r2v` | 按秒：720p \$0.09 · 1080p \$0.135/秒；带参考视频 720p \$0.09 · 1080p \$0.135/秒；参考视频每秒 720p \$0.09 · 1080p \$0.135 |
-| `wan2.7-videoedit` | 按秒：720p \$0.09 · 1080p \$0.135/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-09" description="模型上架">
 **`qwen3.6-plus` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `qwen3.6-plus` | 输入 \$0.2484 · 输出 \$1.4859；输入超过 256K tokens 后输入 \$0.9909 / 输出 \$5.9418（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-08" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `wan2.7-image` | 按张：\$0.027 |
-| `wan2.7-image-pro` | 按张：\$0.0675 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-04-07" description="模型上架">
 **2 个模型上架 · 定价**
 
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `pixverse-v6` | 按秒：360p \$0.018 · 540p \$0.027 · 720p \$0.036 · 1080p \$0.072/秒；带声 360p \$0.027 · 540p \$0.036 · 720p \$0.045 · 1080p \$0.09/秒 |
-| `veo3.1-lite` | 整片：720p \$0.07875 · 1080p \$0.07875 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-03-26" description="模型上架">
 **2 个模型上架 · 定价**
 
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `skyreels-v4-fast` | 按秒：480p \$0.072 · 720p \$0.099 · 1080p \$0.2475/秒；带参考视频 480p \$0.135 · 720p \$0.18 · 1080p \$0.45/秒 |
-| `skyreels-v4-std` | 按秒：480p \$0.099 · 720p \$0.126 · 1080p \$0.315/秒；带参考视频 480p \$0.162 · 720p \$0.225 · 1080p \$0.5625/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-03-25" description="模型上架">
 **`minimax-m2.7` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `minimax-m2.7` | 输入 \$0.27 · 输出 \$1.08（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-03-24" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5.4-mini` | 输入 \$0.675 · 输出 \$4.05 · 缓存读 \$0.0675（每 1M tokens） |
-| `gpt-5.4-nano` | 输入 \$0.18 · 输出 \$1.125 · 缓存读 \$0.018（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-03-17" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-4.20-0309-non-reasoning` | 输入 \$1.125 · 输出 \$2.25；输入超过 200K tokens 后输入 \$2.25 / 输出 \$4.5（每 1M tokens） |
-| `grok-4.20-0309-reasoning` | 输入 \$1.125 · 输出 \$2.25；输入超过 200K tokens 后输入 \$2.25 / 输出 \$4.5（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-03-12" description="模型上架">
 **3 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5.4` | 输入 \$2.25 · 输出 \$13.5 · 缓存读 \$0.225；输入超过 272K tokens 后输入 \$4.5 / 输出 \$20.25（每 1M tokens） |
-| `gpt-5.4-pro` | 输入 \$27 · 输出 \$162；输入超过 272K tokens 后输入 \$54 / 输出 \$243（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kling-v3-motion-control` | 按秒：720p \$0.1134 · 1080p \$0.1512/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-03-10" description="模型上架">
 **`gemini-3.1-flash-lite-preview` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3.1-flash-lite-preview`（已下架） | 输入 \$0.225 · 输出 \$1.35（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-03-05" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3.1-flash-image` | 按实际 token 用量：图片输入 \$0.45 · 图片输出 \$54 · 文本输入 \$0.45 · 文本输出 \$2.7（每 1M tokens） |
-| `gemini-3.1-flash-image-rev` | 按张：1k \$0.01688 · 2k \$0.0225 · 4k \$0.02813 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-03-03" description="模型上架">
 **`gpt-5.3-codex` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5.3-codex` | 输入 \$1.575 · 输出 \$12.6（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-26" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3.1-pro-preview` | 输入 \$1.8 · 输出 \$10.8；输入超过 200K tokens 后输入 \$3.6 / 输出 \$16.2（每 1M tokens） |
-| `gemini-3.1-pro-preview-customtools`（已下架） | 输入 \$1.8 · 输出 \$10.8；输入超过 200K tokens 后输入 \$3.6 / 输出 \$16.2（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-24" description="模型上架">
 **`claude-sonnet-4-6` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-sonnet-4-6` | 输入 \$2.7 · 输出 \$13.5（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-20" description="模型上架">
 **`seedream-5.0-lite` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedream-5.0-lite` | 按张：2k \$0.0315 · 3k \$0.0315 · 4k \$0.0315 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-19" description="模型上架">
 **6 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `glm-5` | 输入 \$0.9 · 输出 \$2.88（每 1M tokens） |
-| `minimax-m2.5` | 输入 \$0.27 · 输出 \$1.08（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedance-2.0` | 按秒：480p \$0.07 · 720p \$0.15 · 1080p \$0.37 · 4k \$0.78/秒；带参考视频 480p \$0.045 · 720p \$0.09657 · 1080p \$0.24264 · 4k \$0.49986/秒；参考视频每秒 480p \$0.045 · 720p \$0.09657 · 1080p \$0.24264 · 4k \$0.49986 |
-| `seedance-2.0-face`（已于 2026-09-08 下架） | 按秒：480p \$0.07 · 720p \$0.15 · 1080p \$0.37/秒 |
-| `seedance-2.0-fast` | 按秒：480p \$0.0405 · 720p \$0.09/秒；带参考视频 480p \$0.02664 · 720p \$0.05769/秒；参考视频每秒 480p \$0.02664 · 720p \$0.05769 |
-| `seedance-2.0-fast-face`（已于 2026-09-08 下架） | 按秒：480p \$0.0405 · 720p \$0.09/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-18" description="模型上架">
 **`vidu-q3-turbo` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `vidu-q3-turbo` | 按秒：540p \$0.036 · 720p \$0.054 · 1080p \$0.063/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-17" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `qwen-image-2.0` | 按张：\$0.0225 |
-| `qwen-image-2.0-pro` | 按张：\$0.05625 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-12" description="模型上架">
 **3 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-opus-4-6` | 输入 \$4.5 · 输出 \$22.5（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kling-v3` | 按秒：720p \$0.0756 · 1080p \$0.1008/秒；带声 720p \$0.1134 · 1080p \$0.1512/秒 |
-| `kling-v3-omni` | 按秒：720p \$0.0756 · 1080p \$0.1008/秒；带声 720p \$0.1008 · 1080p \$0.126/秒；带参考视频 720p \$0.1134 · 1080p \$0.1512/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-09" description="模型上架">
 **3 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-imagine-1.0-edit-rev`（已于 2026-09-08 下架） | 按张：\$0.01688 |
-| `grok-imagine-1.0-rev`（已于 2026-09-08 下架） | 按张：\$0.01688 |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-imagine-1.0-video-rev`（已于 2026-09-23 下架） | 按秒：480p \$0.01148 · 720p \$0.02151/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-04" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-imagine-image` | 按张：1k \$0.018 · 2k \$0.018；参考图 \$0.0018 / 张 |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `grok-imagine-video` | 按秒：480p \$0.045 · 720p \$0.063/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-02-03" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kimi-k2.5`（已下架） | 输入 \$0.54 · 输出 \$2.7（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `vidu-q3-pro` | 按秒：540p \$0.063 · 720p \$0.135 · 1080p \$0.144/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-01-22" description="模型上架">
 **`wan2.6-i2v-flash` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `wan2.6-i2v-flash` | 按秒：720p \$0.0225 · 1080p \$0.03375/秒；带声 720p \$0.045 · 1080p \$0.0675/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2026-01-21" description="模型上架">
 **`gpt-5.2-codex` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5.2-codex`（已下架） | 输入 \$1.575 · 输出 \$12.6（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-29" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `glm-4.7` | 输入 \$0.54 · 输出 \$1.98（每 1M tokens） |
-| `minimax-m2.1` | 输入 \$0.27 · 输出 \$1.08（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-24" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3-flash-preview` | 输入 \$0.45 · 输出 \$2.7（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kling-v2-6-motion-control` | 按秒：720p \$0.063 · 1080p \$0.1008/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-23" description="模型上架">
 **5 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `flux-2-max` | 按张：\$0.09 |
-| `gpt-image-1.5` | 按实际 token 用量：缓存image输入 \$1.8 · 缓存文本输入 \$1.125 · 图片输入 \$7.2 · 图片输出 \$28.8 · 文本输入 \$4.5 · 文本输出 \$9（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedance-1.5-pro` | 按秒：480p \$0.0216 · 720p \$0.0468 · 1080p \$0.116/秒；带声 480p \$0.0216 · 720p \$0.0468 · 1080p \$0.116/秒 |
-| `wan2.6` | 按秒：1080p \$0.0945/秒 |
-| `wan2.6-i2v` | 按秒：720p \$0.0747 · 1080p \$0.1233/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-18" description="模型上架">
 **3 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5.2` | 输入 \$1.575 · 输出 \$12.6 · 缓存读 \$0.1575（每 1M tokens） |
-| `gpt-5.2-chat-latest`（已下架） | 输入 \$1.575 · 输出 \$12.6（每 1M tokens） |
-| `gpt-5.2-pro` | 输入 \$18.9 · 输出 \$151.2（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-11" description="模型上架">
 **`gpt-5.1-codex-max` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5.1-codex-max`（已下架） | 输入 \$1.125 · 输出 \$9（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-10" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedream-4.5` | 按张：2k \$0.036 · 4k \$0.036 |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kling-v2-6` | 按秒：720p \$0.0378 · 1080p \$0.063/秒；带声 1080p \$0.126/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-08" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `deepseek-v3.2` | 输入 \$0.252 · 输出 \$0.378（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kling-video-o1` | 按秒：720p \$0.0756 · 1080p \$0.1008/秒；带参考视频 720p \$0.1134 · 1080p \$0.1512/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-04" description="模型上架">
 **`z-image-turbo` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `z-image-turbo` | 按张：\$0.01125 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-02" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `flux-2-flex` | 按张：\$0.09 |
-| `flux-2-pro` | 按张：\$0.0405 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-12-01" description="模型上架">
 **`claude-opus-4-5` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-opus-4-5` | 输入 \$4.5 · 输出 \$22.5（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-11-27" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3-pro-image` | 按实际 token 用量：图片输入 \$1.8 · 图片输出 \$108 · 文本输入 \$1.8 · 文本输出 \$10.8（每 1M tokens） |
-| `gemini-3-pro-image-rev` | 按张：1k \$0.03375 · 2k \$0.03375 · 4k \$0.045 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-11-25" description="模型上架">
 **`gemini-3-pro-preview` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-3-pro-preview`（已下架） | 输入 \$1.8 · 输出 \$10.8；输入超过 200K tokens 后输入 \$3.6 / 输出 \$16.2（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-11-20" description="模型上架">
 **5 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5.1` | 输入 \$1.125 · 输出 \$9 · 缓存读 \$0.1125（每 1M tokens） |
-| `gpt-5.1-2025-11-13`（已下架） | 输入 \$1.125 · 输出 \$9（每 1M tokens） |
-| `gpt-5.1-chat-latest`（已下架） | 输入 \$1.125 · 输出 \$9（每 1M tokens） |
-| `gpt-5.1-codex`（已下架） | 输入 \$1.125 · 输出 \$9（每 1M tokens） |
-| `gpt-5.1-codex-mini`（已下架） | 输入 \$0.225 · 输出 \$1.8（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-11-04" description="模型上架">
 **2 个模型上架 · 定价**
 
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `minimax-hailuo-2.3` | 按秒：768p \$0.0549 · 1080p \$0.081/秒 |
-| `minimax-hailuo-2.3-fast` | 按秒：768p \$0.0279 · 1080p \$0.0477/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-10-31" description="模型上架">
 **`seedance-1.0-pro-fast` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedance-1.0-pro-fast` | 按秒：480p \$0.009 · 720p \$0.02 · 1080p \$0.0432/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-10-27" description="模型上架">
 **`deepseek-ocr` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `deepseek-ocr`（已下架） | 输入 \$0.0513 · 输出 \$0.23085（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-10-22" description="模型上架">
 **5 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-haiku-4-5` | 输入 \$0.9 · 输出 \$4.5（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `veo3.1-fast` | 按秒：720p \$0.072 · 1080p \$0.09/秒；带声 720p \$0.09 · 1080p \$0.108/秒 |
-| `veo3.1-fast-rev` | 整片：720p \$0.1575 · 1080p \$0.1575 |
-| `veo3.1-quality` | 按秒：720p \$0.18 · 1080p \$0.18/秒；带声 720p \$0.36 · 1080p \$0.36/秒 |
-| `veo3.1-quality-rev` | 整片：720p \$1.125 · 1080p \$1.125 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-10-21" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5-search-api`（已下架） | 输入 \$1.125 · 输出 \$9（每 1M tokens） |
-| `gpt-5-search-api-2025-10-14`（已下架） | 输入 \$1.125 · 输出 \$9（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-10-13" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5-pro` | 输入 \$13.5 · 输出 \$108（每 1M tokens） |
-| `gpt-5-pro-2025-10-06`（已下架） | 输入 \$13.5 · 输出 \$108（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-10-07" description="模型上架">
 **4 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `glm-4.6` | 输入 \$0.54 · 输出 \$1.98（每 1M tokens） |
-
 **视频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `sora-2`（已于 2026-09-24 下架） | 按秒：720p \$0.09/秒 |
-| `sora-2-preview`（已于 2026-09-03 下架） | 按秒：720p \$0.09/秒 |
-| `sora-2-pro`（已于 2026-09-24 下架） | 按秒：720p \$0.27 · 1024p \$0.45 · 1080p \$0.63/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-10-06" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `claude-sonnet-4-5` | 输入 \$2.7 · 输出 \$13.5（每 1M tokens） |
-| `deepseek-v3.2-exp` | 输入 \$0.252 · 输出 \$0.378（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-10-01" description="模型上架">
 **`wan2.5-preview` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `wan2.5-preview` | 按秒：480p \$0.0378 · 720p \$0.0747 · 1080p \$0.1233/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-09-30" description="模型上架">
 **`gpt-5-codex` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5-codex`（已下架） | 输入 \$1.125 · 输出 \$9（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-09-29" description="模型上架">
 **`deepseek-v3.1-terminus` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `deepseek-v3.1-terminus` | 输入 \$0.504 · 输出 \$1.512（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-09-16" description="模型上架">
 **`seedream-4.0` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedream-4.0` | 按张：1k \$0.027 · 2k \$0.027 · 4k \$0.027 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-09-02" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-2.5-flash-image-preview`（已下架） | 按张：\$0.01406 |
-| `gemini-2.5-flash-image-preview-rev` | 按张：\$0.01406 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-08-22" description="模型上架">
 **`imagen-4.0` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `imagen-4.0`（已于 2026-09-03 下架） | 按张：\$0.045 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-08-14" description="模型上架">
 **7 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-5` | 输入 \$1.125 · 输出 \$9 · 缓存读 \$0.1125（每 1M tokens） |
-| `gpt-5-2025-08-07`（已下架） | 输入 \$1.125 · 输出 \$9（每 1M tokens） |
-| `gpt-5-chat-latest`（已下架） | 输入 \$1.125 · 输出 \$9（每 1M tokens） |
-| `gpt-5-mini` | 输入 \$0.225 · 输出 \$1.8 · 缓存读 \$0.0225（每 1M tokens） |
-| `gpt-5-mini-2025-08-07`（已下架） | 输入 \$0.225 · 输出 \$1.8（每 1M tokens） |
-| `gpt-5-nano` | 输入 \$0.045 · 输出 \$0.36 · 缓存读 \$0.0045（每 1M tokens） |
-| `gpt-5-nano-2025-08-07`（已下架） | 输入 \$0.045 · 输出 \$0.36（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-07-29" description="模型上架">
 **`gemini-2.5-flash-lite` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-2.5-flash-lite` | 输入 \$0.09 · 输出 \$0.36（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-07-18" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `kimi-k2`（已下架） | 输入 \$0.45 · 输出 \$1.89（每 1M tokens） |
-| `kimi-k2-instruct`（已于 2026-09-03 下架） | 输入 \$0.45 · 输出 \$1.89（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-06-25" description="模型上架">
 **`minimax-hailuo-02` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `minimax-hailuo-02` | 按秒：512p \$0.0117 · 768p \$0.045 · 1080p \$0.09/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-06-24" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gemini-2.5-flash`（已下架） | 输入 \$0.27 · 输出 \$2.25（每 1M tokens） |
-| `gemini-2.5-pro` | 输入 \$1.125 · 输出 \$9；输入超过 200K tokens 后输入 \$2.25 / 输出 \$13.5（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-06-18" description="模型上架">
 **`seedance-1.0-pro` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `seedance-1.0-pro` | 按秒：480p \$0.0216 · 720p \$0.0468 · 1080p \$0.1044/秒 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-06-17" description="模型上架">
 **`o3-pro` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `o3-pro` | 输入 \$18 · 输出 \$72（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-06-05" description="模型上架">
 **2 个模型上架 · 定价**
 
 **图像**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `flux-kontext-max` | 按张：\$0.072 |
-| `flux-kontext-pro` | 按张：\$0.036 |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-06-04" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `deepseek-r1-0528` | 输入 \$0.495 · 输出 \$1.971（每 1M tokens） |
-| `deepseek-r1-250528`（已于 2026-09-03 下架） | 输入 \$0.504 · 输出 \$2.016（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-04-30" description="模型上架">
 **`gpt-image-1` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-image-1` | 按实际 token 用量：缓存image输入 \$2.25 · 缓存文本输入 \$1.125 · 图片输入 \$9 · 图片输出 \$36 · 文本输入 \$4.5（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-04-23" description="模型上架">
 **4 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `o3` | 输入 \$1.8 · 输出 \$7.2（每 1M tokens） |
-| `o3-2025-04-16`（已下架） | 输入 \$1.8 · 输出 \$7.2（每 1M tokens） |
-| `o4-mini` | 输入 \$0.99 · 输出 \$3.96 · 缓存读 \$0.2475（每 1M tokens） |
-| `o4-mini-2025-04-16`（已下架） | 输入 \$0.99 · 输出 \$3.96（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-04-21" description="模型上架">
 **6 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-4.1` | 输入 \$1.8 · 输出 \$7.2 · 缓存读 \$0.45（每 1M tokens） |
-| `gpt-4.1-2025-04-14`（已下架） | 输入 \$1.8 · 输出 \$7.2（每 1M tokens） |
-| `gpt-4.1-mini` | 输入 \$0.36 · 输出 \$1.44 · 缓存读 \$0.09（每 1M tokens） |
-| `gpt-4.1-mini-2025-04-14`（已下架） | 输入 \$0.36 · 输出 \$1.44（每 1M tokens） |
-| `gpt-4.1-nano` | 输入 \$0.09 · 输出 \$0.36 · 缓存读 \$0.0225（每 1M tokens） |
-| `gpt-4.1-nano-2025-04-14`（已下架） | 输入 \$0.09 · 输出 \$0.36（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-03-31" description="模型上架">
 **`deepseek-v3-0324` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `deepseek-v3-0324`（已于 2026-09-03 下架） | 输入 \$0.243 · 输出 \$0.99（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-03-27" description="模型上架">
 **3 个模型上架 · 定价**
 
 **音频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-4o-mini-transcribe` | \$0.0027 / 分钟（按音频时长） |
-| `gpt-4o-mini-tts` | \$2.25 / 1M 字符（按输入文本） |
-| `gpt-4o-transcribe` | \$0.0054 / 分钟（按音频时长） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-03-26" description="模型上架">
 **`o1-pro` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `o1-pro`（已下架） | 输入 \$135 · 输出 \$540（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2025-02-07" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `o3-mini` | 输入 \$0.99 · 输出 \$3.96 · 缓存读 \$0.495（每 1M tokens） |
-| `o3-mini-2025-01-31`（已下架） | 输入 \$0.99 · 输出 \$3.96（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2024-12-24" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `o1` | 输入 \$13.5 · 输出 \$54 · 缓存读 \$6.75（每 1M tokens） |
-| `o1-2024-12-17`（已下架） | 输入 \$13.5 · 输出 \$54（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2024-11-27" description="模型上架">
 **`gpt-4o-2024-11-20` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-4o-2024-11-20`（已下架） | 输入 \$2.25 · 输出 \$9（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2024-10-03" description="模型上架">
 **`omni-moderation-latest` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `omni-moderation-latest`（已下架） | 输入 \$0.18 · 输出 \$0.18（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2024-08-13" description="模型上架">
 **`gpt-4o-2024-08-06` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-4o-2024-08-06`（已于 2026-09-03 下架） | 输入 \$2.25 · 输出 \$9（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2024-07-25" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-4o-mini`（已下架） | 输入 \$0.135 · 输出 \$0.54（每 1M tokens） |
-| `gpt-4o-mini-2024-07-18`（已下架） | 输入 \$0.135 · 输出 \$0.54（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2024-05-20" description="模型上架">
 **2 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-4o`（已下架） | 输入 \$2.25 · 输出 \$9（每 1M tokens） |
-| `gpt-4o-2024-05-13`（已下架） | 输入 \$4.5 · 输出 \$13.5（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2024-02-01" description="模型上架">
 **3 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-3.5-turbo-0125`（已下架） | 输入 \$0.45 · 输出 \$1.35（每 1M tokens） |
-| `text-embedding-3-large`（已下架） | 输入 \$0.117 · 输出 \$0.117（每 1M tokens） |
-| `text-embedding-3-small`（已下架） | 输入 \$0.018 · 输出 \$0.018（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2023-11-13" description="模型上架">
 **3 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-3.5-turbo-1106`（已下架） | 输入 \$0.9 · 输出 \$1.8（每 1M tokens） |
-
 **音频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `tts-1`（已于 2026-09-03 下架） | \$13.5 / 1M 字符（按输入文本） |
-| `tts-1-hd`（已于 2026-09-03 下架） | \$27 / 1M 字符（按输入文本） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2023-06-20" description="模型上架">
 **`gpt-3.5-turbo-16k` 上架 · 定价**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-3.5-turbo-16k`（已下架） | 输入 \$2.7 · 输出 \$8.1（每 1M tokens） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>
-
 <Update label="2023-05-28" description="模型上架">
 **3 个模型上架 · 定价**
 
 **文本**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `gpt-3.5-turbo`（已下架） | 输入 \$0.45 · 输出 \$1.35（每 1M tokens） |
-| `text-embedding-ada-002`（已下架） | 输入 \$0.09 · 输出 \$0.09（每 1M tokens） |
-
 **音频**
 
-| 模型 ID | 单价（USD） |
-|---|---|
-| `whisper-1` | \$0.0271 / 分钟（按音频时长） |
-
+实时美元单价与计费规则请见 [定价页](https://wave.qingbo.ai/pricing) 与 [模型目录](https://wave.qingbo.ai/explore)。
 </Update>

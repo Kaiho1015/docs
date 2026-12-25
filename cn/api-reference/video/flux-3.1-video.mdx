@@ -68,23 +68,6 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 
 分辨率表示输出档位，实际宽高可能不同。例如，720p 档可能输出 1280 × 704。仅传首帧与纯文本同价。使用参考数组时按多模态档计费。
 
-| 规格 | 美元 / 秒 |
-|---|---:|
-| QUALITY 720p | 0.135 |
-| QUALITY 720p 多模态参考 | 0.14625 |
-| FAST 720p | 0.1125 |
-| FAST 720p 多模态参考 | 0.12375 |
-| QUALITY 1080p | 0.2475 |
-| QUALITY 1080p 多模态参考 | 0.25875 |
-| FAST 1080p | 0.225 |
-| FAST 1080p 多模态参考 | 0.23625 |
-| QUALITY 2k | 0.315 |
-| QUALITY 2k 多模态参考 | 0.3375 |
-| FAST 2k | 0.2925 |
-| FAST 2k 多模态参考 | 0.315 |
-| QUALITY 4k | 0.46125 |
-| QUALITY 4k 多模态参考 | 0.495 |
-| FAST 4k | 0.43875 |
-| FAST 4k 多模态参考 | 0.4725 |
+实时美元单价与预估报价请以控制台 [定价页](https://wave.qingbo.ai/pricing)、[模型目录](https://wave.qingbo.ai/explore) 或 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote) 为准。
 
-使用 `GET /v1/tasks/{task_id}` 查询任务。完成后读取 `result.videos[0].url` 及实际费用 `cost_usd`.
+使用 `GET /v1/tasks/{task_id}` 查询任务。完成后读取 `result.videos[0].url` 及实际费用 `cost_usd`。

@@ -472,7 +472,7 @@ Anthropic SDK 的 base URL 设为 `https://api.qingbo.ai`，SDK 会自行追加 
 
 ## 当前不支持
 
-- **结构化输出**——Claude 模型不接受 `response_format` 的 `json_schema` 与 `json_object`。
+- **结构化输出**——除 `claude-opus-5-6`、`claude-sonnet-5-6` 与 `claude-fable-5.2` 支持外，其余 Claude 模型不接受 `response_format` 的 `json_schema` 与 `json_object`。
 - **工具调用限制**——不支持工具调用的模型（见[文本模型总览](/cn/api-reference/text/overview)「JSON / 工具」列）传 `tools` / `tool_choice`；Fable 系列、`claude-opus-5-5` 与 `claude-sonnet-5-5` 的 `tool_choice` 取 `any` 或 `tool`（只接受 `auto`）。
 - **图像输入**。
 

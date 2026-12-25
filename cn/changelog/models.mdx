@@ -2,6 +2,13 @@
 title: "模型动态"
 ---
 
+<Update label="2026-12-25" description="Claude Opus 5.6 与 Claude Sonnet 5.6 上线，OpenAI TTS 2027-01-06 停服公告">
+**Anthropic 新一代旗舰 `claude-opus-5-6` 与均衡主力 `claude-sonnet-5-6` 正式上线**
+
+- **文本 · `claude-opus-5-6` / `claude-sonnet-5-6`**：开放 `POST /v1/chat/completions`、`POST /v1/responses` 与 Anthropic 原生 `POST /v1/messages` 调用，支持 **1M 输入上下文 / 128K 输出**；自适应思考默认开启且**不可关闭**，默认思考强度为 `medium`（支持 `low` / `medium` / `high` / `xhigh` / `max`）；完整支持 JSON Schema 结构化输出、严格工具调用、`web_search_20250305` 联网搜索以及缓存读 / 5 分钟写 / 1 小时写三档提示词缓存。实时单价见 [定价页](https://wave.qingbo.ai/pricing)，参数说明见 [文本模型总览](/cn/api-reference/text/overview)。
+- **音频 · OpenAI TTS 停服预告**：OpenAI `tts-1`、`tts-1-hd` 与 `gpt-4o-mini-tts`（含日期快照）将于 **2027 年 1 月 6 日** 随上游停止服务，替代方案 `gpt-realtime-2.1-mini` 仅提供 Realtime API。详见 [运营公告](/cn/changelog/notices) 与 [TTS 文字转语音](/cn/api-reference/audio/tts)。
+</Update>
+
 <Update label="2026-12-23" description="Seedance 2.6 与 FLUX 3.1 系列新增四款模型">
 [Seedance 2.6](/cn/api-reference/video/seedance-2.6) · [Seedance 2.6 Flash](/cn/api-reference/video/seedance-2.6-flash) · [FLUX 3.1 Image](/cn/api-reference/image/flux-3.1-image) · [FLUX 3.1 Video](/cn/api-reference/video/flux-3.1-video)
 </Update>
@@ -388,7 +395,8 @@ Flare / Sunburst 经济版新增 2K / 4K 文生图和参考图编辑，API ID �
 
 - **模型 ID**:`gpt-4o-mini-tts`
 - 接替已下架的 `tts-1` / `tts-1-hd`。13 种音色(`alloy` / `echo` / `fable` / `onyx` / `nova` / `shimmer` / `coral` / `verse` / `ballad` / `ash` / `sage` / `marin` / `cedar`),新增 `instructions` 参数,可用自然语言指定语气 / 语速 / 情绪。
-- 按**输入文本字符数**计费,$13.5 / 百万字符,不收输出费用。走 `/v1/audio/speech`。
+- 按**输入文本字符数**计费，不收输出费用（实时费率见 [定价页](https://wave.qingbo.ai/pricing)）。走 `/v1/audio/speech`。
+  *(注：OpenAI 已后续公告 `gpt-4o-mini-tts` 将于 2027-01-06 随上游停止服务，详见 2026-12-25 公告。)*
 - **文档**:[TTS 文字转语音](/cn/api-reference/audio/tts)
 </Update>
 

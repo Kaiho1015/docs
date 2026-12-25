@@ -68,23 +68,6 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 
 Resolution selects a tier. Actual dimensions can vary, such as 1280 × 704 for 720p. A first frame alone costs the same as text only. Reference arrays use reference rates.
 
-| Tier | USD / second |
-|---|---:|
-| QUALITY 720p | 0.135 |
-| QUALITY 720p references | 0.14625 |
-| FAST 720p | 0.1125 |
-| FAST 720p references | 0.12375 |
-| QUALITY 1080p | 0.2475 |
-| QUALITY 1080p references | 0.25875 |
-| FAST 1080p | 0.225 |
-| FAST 1080p references | 0.23625 |
-| QUALITY 2k | 0.315 |
-| QUALITY 2k references | 0.3375 |
-| FAST 2k | 0.2925 |
-| FAST 2k references | 0.315 |
-| QUALITY 4k | 0.46125 |
-| QUALITY 4k references | 0.495 |
-| FAST 4k | 0.43875 |
-| FAST 4k references | 0.4725 |
+See live USD pricing and estimates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), in the [model catalog](https://wave.qingbo.ai/explore), or via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote).
 
 Poll `GET /v1/tasks/{task_id}`. On completion, read `result.videos[0].url` and the final charge in `cost_usd`.

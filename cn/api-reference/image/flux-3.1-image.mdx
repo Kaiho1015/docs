@@ -65,21 +65,8 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 
 ## 计费和结果
 
-每次返回一张图片。
+每次返回一张图片，按输出分辨率（MP 档位）与模式（`quality` / `fast`）计费。
 
-| 规格 | 美元 / 张 |
-|---|---:|
-| QUALITY 1mp | 0.03375 |
-| FAST 1mp | 0.016875 |
-| QUALITY 2mp | 0.04725 |
-| FAST 2mp | 0.027 |
-| QUALITY 4mp | 0.0675 |
-| FAST 4mp | 0.045 |
-| QUALITY 8mp | 0.14625 |
-| FAST 8mp | 0.07425 |
-| QUALITY 12mp | 0.228375 |
-| FAST 12mp | 0.100125 |
-| QUALITY 16mp | 0.315 |
-| FAST 16mp | 0.12375 |
+实时美元单价与预估报价请以控制台 [定价页](https://wave.qingbo.ai/pricing)、[模型目录](https://wave.qingbo.ai/explore) 或 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote) 为准。
 
-使用 `GET /v1/tasks/{task_id}` 查询任务。完成后读取 `result.images[0].url` 及实际费用 `cost_usd`.
+使用 `GET /v1/tasks/{task_id}` 查询任务。完成后读取 `result.images[0].url` 及实际费用 `cost_usd`。

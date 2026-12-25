@@ -2,6 +2,13 @@
 title: "Model Updates"
 ---
 
+<Update label="2026-12-25" description="Claude Opus 5.6 & Sonnet 5.6 launch; OpenAI TTS 2027-01-06 shutdown notice">
+**Anthropic Flagship `claude-opus-5-6` and `claude-sonnet-5-6` Now Live**
+
+- **Text · `claude-opus-5-6` / `claude-sonnet-5-6`**: Available across `POST /v1/chat/completions`, `POST /v1/responses`, and native `POST /v1/messages` with **1M input / 128K output**. Adaptive thinking is always on and cannot be disabled, with **`medium` default effort** (supports `low` / `medium` / `high` / `xhigh` / `max`). Supports JSON Schema structured outputs, strict tool calling, `web_search_20250305`, and 3-tier prompt caching (read / 5-min write / 1-hour write). See [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing) for live USD rates and [Text Models Overview](/en/api-reference/text/overview) for details.
+- **Audio · OpenAI TTS Shutdown Notice**: OpenAI will retire `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` (including snapshots) on **January 6, 2027**; replacement `gpt-realtime-2.1-mini` requires the Realtime API. See [Service Notices](/en/changelog/notices) and [Text-to-Speech](/en/api-reference/audio/tts).
+</Update>
+
 <Update label="2026-12-23" description="Four new Seedance 2.6 and FLUX 3.1 models">
 [Seedance 2.6](/en/api-reference/video/seedance-2.6) · [Seedance 2.6 Flash](/en/api-reference/video/seedance-2.6-flash) · [FLUX 3.1 Image](/en/api-reference/image/flux-3.1-image) · [FLUX 3.1 Video](/en/api-reference/video/flux-3.1-video)
 </Update>
@@ -388,7 +395,8 @@ Flare / Sunburst Economy now support 2K / 4K generation and reference editing. A
 
 - **Model ID**: `gpt-4o-mini-tts`
 - Replaces the delisted `tts-1` / `tts-1-hd`. Thirteen voices (`alloy` / `echo` / `fable` / `onyx` / `nova` / `shimmer` / `coral` / `verse` / `ballad` / `ash` / `sage` / `marin` / `cedar`), plus a new `instructions` parameter for setting tone, pace and emotion in plain language.
-- Billed by **input text characters** at $13.5 per million characters, with no output charge. Served via `/v1/audio/speech`.
+- Billed by **input text characters** with no output charge (check live rates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing)). Served via `/v1/audio/speech`.
+  *(Update: OpenAI subsequently announced `gpt-4o-mini-tts` will shut down on 2027-01-06 — see the 2026-12-25 notice.)*
 - **Docs**: [Text-to-speech](/en/api-reference/audio/tts)
 </Update>
 

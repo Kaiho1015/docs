@@ -4,7 +4,11 @@ description: "Convert text into natural, fluent speech"
 api: "POST https://api.qingbo.ai/v1/audio/speech"
 ---
 
-A synchronous endpoint: the response is the audio file itself, with no `task_id` and no polling. It serves `gpt-4o-mini-tts` only; for songs and sung vocals, use [Suno Music Generation](/en/api-reference/audio/suno).
+A synchronous endpoint: the response is the audio file itself, with no `task_id` and no polling. For songs and sung vocals, use [Suno Music Generation](/en/api-reference/audio/suno).
+
+<Warning>
+**Upstream Shutdown Notice (2027-01-06)**: OpenAI has announced that `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` (including snapshots `gpt-4o-mini-tts-2025-03-20` and `gpt-4o-mini-tts-2025-12-15`) will shut down on **January 6, 2027**. WaveAPI will delist these models on the upstream shutdown date. OpenAI's replacement `gpt-realtime-2.1-mini` uses the **Realtime API** rather than `/v1/audio/speech` — please plan your migration ahead of time.
+</Warning>
 
 <RequestExample>
 ```bash cURL

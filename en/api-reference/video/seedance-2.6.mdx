@@ -69,17 +69,10 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 
 ## Pricing and results
 
-Budget checks use the estimate at submission. The final charge may be higher or lower. For example, a four-second 720p generation without video input is estimated at USD 1.01088. At 87,300 tokens it costs USD 1.02141.
+Budget checks use the estimate at submission, and final billing settles two-way on the actual tokens returned by the upstream on completion, which may be higher or lower than the initial estimate.
 
-Unmarked tiers apply without video input. Automatic duration reserves 30 seconds. Video references reserve another 30 input seconds. Final billing uses actual tokens.
+Requests with and without video input map to separate resolution-tier rates; automatic duration reserves 30 seconds, and video references reserve an additional 30 input seconds.
 
-| Tier | USD / million tokens |
-|---|---:|
-| 720p | 11.7 |
-| 720p with video | 7 |
-| 1080p | 12.8 |
-| 1080p with video | 7.7 |
-| 4k | 5.2 |
-| 4k with video | 3.2 |
+See live USD rates and estimates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), in the [model catalog](https://wave.qingbo.ai/explore), or via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote).
 
 Poll `GET /v1/tasks/{task_id}`. On completion, read `result.videos[0].url` and the final charge in `cost_usd`.

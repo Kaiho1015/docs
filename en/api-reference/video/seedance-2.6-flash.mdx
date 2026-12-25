@@ -69,17 +69,10 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 
 ## Pricing and results
 
-Budget checks use the estimate at submission. The final charge may be higher or lower.
+Budget checks use the estimate at submission, and final billing settles two-way on the actual tokens returned by the upstream on completion, which may be higher or lower than the initial estimate.
 
-Unmarked tiers apply without video input. Automatic duration reserves 30 seconds. Video references reserve another 30 input seconds. Final billing uses actual tokens.
+Requests with and without video input map to separate resolution-tier rates; automatic duration reserves 30 seconds, and video references reserve an additional 30 input seconds.
 
-| Tier | USD / million tokens |
-|---|---:|
-| 720p | 4.70 |
-| 720p with video | 2.80 |
-| 480p | 4.70 |
-| 480p with video | 2.80 |
-| 1080p | 4.20 |
-| 1080p with video | 2.50 |
+See live USD rates and estimates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), in the [model catalog](https://wave.qingbo.ai/explore), or via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote).
 
 Poll `GET /v1/tasks/{task_id}`. On completion, read `result.videos[0].url` and the final charge in `cost_usd`.

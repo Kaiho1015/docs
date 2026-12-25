@@ -52,6 +52,12 @@ MODELS = [
  m("o3","openai",1.8,7.2,ws=9,ver="TSJF"),
  m("o3-pro","openai",18,72,ws=9,ver="rTrS",proto="responses"),
  # ---------- Anthropic ----------
+ m("claude-opus-5-6","anthropic",3.28,16.4,cr=0.164,cw5=4.1,cw1=6.56,ws=8.2,ver="TSJF",limits=("1M","128K"),
+   notes=["支持 JSON Schema 结构化输出与严格工具调用","自适应思考始终开启且不可关闭，默认思考强度为 `medium`（支持 `-low` / `-medium` / `-high` / `-xhigh` / `-max` 档位后缀）"],
+   notes_en=["supports JSON Schema structured outputs and strict tool calling","adaptive thinking is always on and cannot be disabled, with `medium` default effort (supports `-low` / `-medium` / `-high` / `-xhigh` / `-max` effort suffixes)"]),
+ m("claude-sonnet-5-6","anthropic",1.64,8.2,cr=0.082,cw5=2.05,cw1=3.28,ws=8.2,ver="TSJF",limits=("1M","128K"),
+   notes=["支持 JSON Schema 结构化输出与严格工具调用","自适应思考始终开启且不可关闭，默认思考强度为 `medium`（支持 `-low` / `-medium` / `-high` / `-xhigh` / `-max` 档位后缀）"],
+   notes_en=["supports JSON Schema structured outputs and strict tool calling","adaptive thinking is always on and cannot be disabled, with `medium` default effort (supports `-low` / `-medium` / `-high` / `-xhigh` / `-max` effort suffixes)"]),
  m("claude-fable-5.2","anthropic",2.46,12.3,cr=0.246,cw5=3.075,cw1=4.92,ws=9,ver="TSJF"),
  m("claude-fable-5-1","anthropic",8.2,41,cr=0.205,cw5=10.25,cw1=16.4,ws=9,ver="TSF",limits=("1M","128K"),
    notes=["不支持 JSON Schema 结构化输出","`tool_choice` 只接受 `\"auto\"`，`\"required\"` 与指定函数名会返回 400"],
