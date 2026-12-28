@@ -119,229 +119,6 @@
     },
     "languages": [
       {
-        "language": "cn",
-        "tabs": [
-          {
-            "tab": "文档",
-            "icon": "book-open",
-            "groups": [
-              {
-                "group": "开始",
-                "pages": [
-                  "cn/index",
-                  "cn/guides/quickstart",
-                  "cn/guides/console",
-                  "cn/docs/authentication"
-                ]
-              },
-              {
-                "group": "核心概念",
-                "pages": [
-                  "cn/docs/request-response",
-                  "cn/docs/sync-async",
-                  "cn/docs/task-system",
-                  "cn/docs/streaming",
-                  "cn/docs/models"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "API 参考",
-            "icon": "code",
-            "groups": [
-              {
-                "group": "文本生成",
-                "pages": [
-                  "cn/api-reference/text/overview",
-                  "cn/api-reference/text/general-chat",
-                  "cn/api-reference/text/openai-multimodal",
-                  "cn/api-reference/text/claude-messages",
-                  "cn/api-reference/text/gemini-native"
-                ]
-              },
-              {
-                "group": "图像生成",
-                "pages": [
-                  "cn/api-reference/image/overview",
-                  {
-                    "group": "Gemini 图像系列",
-                    "root": "cn/api-reference/image/gemini/overview",
-                    "expanded": true,
-                    "pages": [
-                      "cn/api-reference/image/gemini/nano-banana-3",
-                      "cn/api-reference/image/gemini/nano-banana-3-rev",
-                      "cn/api-reference/image/gemini/nano-banana-2-1",
-                      "cn/api-reference/image/gemini/nano-banana-2-1-rev",
-                      "cn/api-reference/image/gemini/nano-banana",
-                      "cn/api-reference/image/gemini/nano-banana-rev"
-                    ]
-                  },
-                  {
-                    "group": "GPT Image 系列",
-                    "root": "cn/api-reference/image/gpt-image/overview",
-                    "expanded": true,
-                    "pages": [
-                      "cn/api-reference/image/gpt-image/gpt-image-2",
-                      "cn/api-reference/image/gpt-image/gpt-image-2.5",
-                      "cn/api-reference/image/gpt-image/gpt-image-2.6",
-                      "cn/api-reference/image/gpt-image/gpt-image-2-rev",
-                      "cn/api-reference/image/gpt-image/gpt-image-2.5-rev",
-                      "cn/api-reference/image/gpt-image/gpt-image-2.6-rev"
-                    ]
-                  },
-                  "cn/api-reference/image/seedream",
-                  "cn/api-reference/image/seedream-5-5",
-                  "cn/api-reference/image/flux-3.1-image",
-                  "cn/api-reference/image/muse-image-2-rev",
-                  "cn/api-reference/image/kling-image",
-                  "cn/api-reference/image/minimax-h3",
-                  "cn/api-reference/image/qwen-image",
-                  "cn/api-reference/image/wan-image",
-                  "cn/api-reference/image/z-image",
-                  "cn/api-reference/image/flux",
-                  "cn/api-reference/image/flux/flux-3-image",
-                  "cn/api-reference/image/flux/flux-3-image-klein",
-                  "cn/api-reference/image/grok-imagine",
-                  "cn/api-reference/image/midjourney",
-                  "cn/api-reference/image/mai-image/mai-image-2-6",
-                  "cn/api-reference/image/hy-image-v3-5-preview"
-                ]
-              },
-              {
-                "group": "视频生成",
-                "pages": [
-                  "cn/api-reference/video/overview",
-                  "cn/api-reference/video/happywan",
-                  "cn/api-reference/video/veo",
-                  {
-                    "group": "Seedance 系列",
-                    "root": "cn/api-reference/video/seedance",
-                    "pages": [
-                      {
-                        "group": "素材库",
-                        "root": "cn/api-reference/assets/overview",
-                        "pages": [
-                          "cn/api-reference/assets/create",
-                          "cn/api-reference/assets/list",
-                          "cn/api-reference/assets/get",
-                          "cn/api-reference/assets/delete"
-                        ]
-                      }
-                    ]
-                  },
-                  "cn/api-reference/video/kling",
-                  "cn/api-reference/video/kling-v4",
-                  "cn/api-reference/video/seedance-2.6",
-                  "cn/api-reference/video/seedance-2.6-flash",
-                  "cn/api-reference/video/flux-3.1-video",
-                  "cn/api-reference/video/muse-video-2-rev",
-                  "cn/api-reference/video/kling-v4.5-preview",
-                  "cn/api-reference/video/pixverse-v7",
-                  "cn/api-reference/video/kling-v4-flash",
-                  "cn/api-reference/video/magi-2",
-                  "cn/api-reference/video/hailuo",
-                  "cn/api-reference/video/minimax-h3",
-                  "cn/api-reference/video/vidu",
-                  "cn/api-reference/video/vidu/vidu-q4-preview",
-                  "cn/api-reference/video/wan",
-                  "cn/api-reference/video/happyhorse",
-                  "cn/api-reference/video/flux/flux-3-video",
-                  "cn/api-reference/video/skyreels",
-                  "cn/api-reference/video/grok-imagine-video",
-                  "cn/api-reference/video/pixverse",
-                  "cn/api-reference/video/pixverse-v6-max",
-                  {
-                    "group": "Omni 视频系列",
-                    "root": "cn/api-reference/video/omni/overview",
-                    "expanded": true,
-                    "pages": [
-                      "cn/api-reference/video/omni/omni-flash-ext",
-                      "cn/api-reference/video/omni/gemini-omni-flash",
-                      "cn/api-reference/video/omni/gemini-omni-1-2"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "音频处理",
-                "pages": [
-                  "cn/api-reference/audio/seed-audio",
-                  "cn/api-reference/audio/tts",
-                  "cn/api-reference/audio/suno",
-                  "cn/api-reference/audio/flow-music/flow-music",
-                  "cn/api-reference/audio/whisper-transcription"
-                ]
-              },
-              {
-                "group": "工具与嵌入",
-                "pages": [
-                  "cn/api-reference/tools/embeddings",
-                  "cn/api-reference/tools/moderations"
-                ]
-              },
-              {
-                "group": "任务管理",
-                "pages": [
-                  "cn/api-reference/task/submit",
-                  "cn/api-reference/task/status",
-                  "cn/api-reference/task/artifacts",
-                  "cn/api-reference/task/cancel"
-                ]
-              },
-              {
-                "group": "账户与用量",
-                "pages": [
-                  "cn/api-reference/account/balance",
-                  "cn/api-reference/account/quote",
-                  "cn/api-reference/account/usage",
-                  "cn/api-reference/account/subscription"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "集成",
-            "icon": "plug",
-            "groups": [
-              {
-                "group": "开发工具",
-                "pages": [
-                  "cn/integrations/claude-code",
-                  "cn/integrations/codex"
-                ]
-              },
-              {
-                "group": "Agent 工具",
-                "pages": [
-                  "cn/integrations/agent-tools"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "产品动态",
-            "groups": [
-              {
-                "group": "更新公告",
-                "pages": [
-                  "cn/changelog/notices",
-                  "cn/changelog/models",
-                  "cn/changelog/model-update-2026-11-25",
-                  "cn/changelog/pricing"
-                ]
-              },
-              {
-                "group": "联系我们",
-                "pages": [
-                  "cn/changelog/contact"
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
         "language": "en",
         "tabs": [
           {
@@ -558,6 +335,230 @@
                 "group": "Contact",
                 "pages": [
                   "en/changelog/contact"
+                ]
+              }
+            ]
+          }
+        ],
+        "default": true
+      },
+      {
+        "language": "cn",
+        "tabs": [
+          {
+            "tab": "文档",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "开始",
+                "pages": [
+                  "cn/index",
+                  "cn/guides/quickstart",
+                  "cn/guides/console",
+                  "cn/docs/authentication"
+                ]
+              },
+              {
+                "group": "核心概念",
+                "pages": [
+                  "cn/docs/request-response",
+                  "cn/docs/sync-async",
+                  "cn/docs/task-system",
+                  "cn/docs/streaming",
+                  "cn/docs/models"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "API 参考",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "文本生成",
+                "pages": [
+                  "cn/api-reference/text/overview",
+                  "cn/api-reference/text/general-chat",
+                  "cn/api-reference/text/openai-multimodal",
+                  "cn/api-reference/text/claude-messages",
+                  "cn/api-reference/text/gemini-native"
+                ]
+              },
+              {
+                "group": "图像生成",
+                "pages": [
+                  "cn/api-reference/image/overview",
+                  {
+                    "group": "Gemini 图像系列",
+                    "root": "cn/api-reference/image/gemini/overview",
+                    "expanded": true,
+                    "pages": [
+                      "cn/api-reference/image/gemini/nano-banana-3",
+                      "cn/api-reference/image/gemini/nano-banana-3-rev",
+                      "cn/api-reference/image/gemini/nano-banana-2-1",
+                      "cn/api-reference/image/gemini/nano-banana-2-1-rev",
+                      "cn/api-reference/image/gemini/nano-banana",
+                      "cn/api-reference/image/gemini/nano-banana-rev"
+                    ]
+                  },
+                  {
+                    "group": "GPT Image 系列",
+                    "root": "cn/api-reference/image/gpt-image/overview",
+                    "expanded": true,
+                    "pages": [
+                      "cn/api-reference/image/gpt-image/gpt-image-2",
+                      "cn/api-reference/image/gpt-image/gpt-image-2.5",
+                      "cn/api-reference/image/gpt-image/gpt-image-2.6",
+                      "cn/api-reference/image/gpt-image/gpt-image-2-rev",
+                      "cn/api-reference/image/gpt-image/gpt-image-2.5-rev",
+                      "cn/api-reference/image/gpt-image/gpt-image-2.6-rev"
+                    ]
+                  },
+                  "cn/api-reference/image/seedream",
+                  "cn/api-reference/image/seedream-5-5",
+                  "cn/api-reference/image/flux-3.1-image",
+                  "cn/api-reference/image/muse-image-2-rev",
+                  "cn/api-reference/image/kling-image",
+                  "cn/api-reference/image/minimax-h3",
+                  "cn/api-reference/image/qwen-image",
+                  "cn/api-reference/image/wan-image",
+                  "cn/api-reference/image/z-image",
+                  "cn/api-reference/image/flux",
+                  "cn/api-reference/image/flux/flux-3-image",
+                  "cn/api-reference/image/flux/flux-3-image-klein",
+                  "cn/api-reference/image/grok-imagine",
+                  "cn/api-reference/image/midjourney",
+                  "cn/api-reference/image/mai-image/mai-image-2-6",
+                  "cn/api-reference/image/hy-image-v3-5-preview"
+                ]
+              },
+              {
+                "group": "视频生成",
+                "pages": [
+                  "cn/api-reference/video/overview",
+                  "cn/api-reference/video/happywan",
+                  "cn/api-reference/video/veo",
+                  {
+                    "group": "Seedance 系列",
+                    "root": "cn/api-reference/video/seedance",
+                    "pages": [
+                      {
+                        "group": "素材库",
+                        "root": "cn/api-reference/assets/overview",
+                        "pages": [
+                          "cn/api-reference/assets/create",
+                          "cn/api-reference/assets/list",
+                          "cn/api-reference/assets/get",
+                          "cn/api-reference/assets/delete"
+                        ]
+                      }
+                    ]
+                  },
+                  "cn/api-reference/video/kling",
+                  "cn/api-reference/video/kling-v4",
+                  "cn/api-reference/video/seedance-2.6",
+                  "cn/api-reference/video/seedance-2.6-flash",
+                  "cn/api-reference/video/flux-3.1-video",
+                  "cn/api-reference/video/muse-video-2-rev",
+                  "cn/api-reference/video/kling-v4.5-preview",
+                  "cn/api-reference/video/pixverse-v7",
+                  "cn/api-reference/video/kling-v4-flash",
+                  "cn/api-reference/video/magi-2",
+                  "cn/api-reference/video/hailuo",
+                  "cn/api-reference/video/minimax-h3",
+                  "cn/api-reference/video/vidu",
+                  "cn/api-reference/video/vidu/vidu-q4-preview",
+                  "cn/api-reference/video/wan",
+                  "cn/api-reference/video/happyhorse",
+                  "cn/api-reference/video/flux/flux-3-video",
+                  "cn/api-reference/video/skyreels",
+                  "cn/api-reference/video/grok-imagine-video",
+                  "cn/api-reference/video/pixverse",
+                  "cn/api-reference/video/pixverse-v6-max",
+                  {
+                    "group": "Omni 视频系列",
+                    "root": "cn/api-reference/video/omni/overview",
+                    "expanded": true,
+                    "pages": [
+                      "cn/api-reference/video/omni/omni-flash-ext",
+                      "cn/api-reference/video/omni/gemini-omni-flash",
+                      "cn/api-reference/video/omni/gemini-omni-1-2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "音频处理",
+                "pages": [
+                  "cn/api-reference/audio/seed-audio",
+                  "cn/api-reference/audio/tts",
+                  "cn/api-reference/audio/suno",
+                  "cn/api-reference/audio/flow-music/flow-music",
+                  "cn/api-reference/audio/whisper-transcription"
+                ]
+              },
+              {
+                "group": "工具与嵌入",
+                "pages": [
+                  "cn/api-reference/tools/embeddings",
+                  "cn/api-reference/tools/moderations"
+                ]
+              },
+              {
+                "group": "任务管理",
+                "pages": [
+                  "cn/api-reference/task/submit",
+                  "cn/api-reference/task/status",
+                  "cn/api-reference/task/artifacts",
+                  "cn/api-reference/task/cancel"
+                ]
+              },
+              {
+                "group": "账户与用量",
+                "pages": [
+                  "cn/api-reference/account/balance",
+                  "cn/api-reference/account/quote",
+                  "cn/api-reference/account/usage",
+                  "cn/api-reference/account/subscription"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "集成",
+            "icon": "plug",
+            "groups": [
+              {
+                "group": "开发工具",
+                "pages": [
+                  "cn/integrations/claude-code",
+                  "cn/integrations/codex"
+                ]
+              },
+              {
+                "group": "Agent 工具",
+                "pages": [
+                  "cn/integrations/agent-tools"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "产品动态",
+            "groups": [
+              {
+                "group": "更新公告",
+                "pages": [
+                  "cn/changelog/notices",
+                  "cn/changelog/models",
+                  "cn/changelog/model-update-2026-11-25",
+                  "cn/changelog/pricing"
+                ]
+              },
+              {
+                "group": "联系我们",
+                "pages": [
+                  "cn/changelog/contact"
                 ]
               }
             ]
