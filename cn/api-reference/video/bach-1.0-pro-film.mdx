@@ -1,0 +1,113 @@
+---
+title: "Bach 1.0 Pro Film"
+description: "面向影视分镜与场景预演，支持文生视频、首尾帧、多模态参考与原片编辑，输出 4–30 秒有声视频，最高 4K。"
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+Video Rebirth 推出的 `bach-1.0-pro-film` 面向影视分镜与场景预演。可用首尾帧确定开场与收尾构图，用提示词安排人物走位、运镜与光线变化，也可结合多模态参考生成最长 30 秒的有声镜头，或对既有 5–16 秒原片直接编辑，最高输出 4K。
+
+## 提交任务
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "bach-1.0-pro-film",
+  "action": "generate",
+  "prompt": "末班车缓缓驶离，镜头跟着女孩跑过站台。她突然停下，举起相机，拍下车窗里朝她挥手的人。",
+  "duration": 5,
+  "resolution": "1080p",
+  "aspect_ratio": "16:9",
+  "generate_audio": true
+}'
+```
+
+### 多模态参考生成
+
+图片、视频、音频在各自类型内按输入顺序从 1 编号，提示词中通过 `@Image1`、`@Video1`、`@Audio1` 引用：
+
+```json
+{
+  "model": "bach-1.0-pro-film",
+  "action": "reference",
+  "duration": 8,
+  "resolution": "1080p",
+  "prompt": "保留 @Image1 的街道场景，跟随 @Video1 的镜头推进方式，并叠入 @Audio1 的雨夜环境声。",
+  "reference_inputs": [
+    { "type": "image", "url": "https://cdn.example.com/street.jpg" },
+    { "type": "video", "url": "https://cdn.example.com/shot.mp4" },
+    { "type": "audio", "url": "https://cdn.example.com/rain.wav", "start_time": 0.5 }
+  ]
+}
+```
+
+### 视频编辑
+
+编辑已有原片时，传入 `action: "edit"`（或 `task: "r2v", "task_mode": "edit"`）并提供恰好 1 条 5–16 秒源视频；输出时长与画幅自动继承源视频，无需传 `duration` 与 `aspect_ratio`：
+
+```json
+{
+  "model": "bach-1.0-pro-film",
+  "action": "edit",
+  "resolution": "1080p",
+  "prompt": "将 @Video1 中的天空替换为傍晚落日，保留原有运镜与前景光影。",
+  "reference_inputs": [
+    { "type": "video", "url": "https://cdn.example.com/clip.mp4" }
+  ]
+}
+```
+
+## 参数
+
+<ParamField body="model" type="string" required>
+  `bach-1.0-pro-film`
+</ParamField>
+
+<ParamField body="action" type="string">
+  `generate`（文生或首尾帧）/ `reference`（多模态参考）/ `edit`（原片编辑），默认按传入素材自动识别。
+</ParamField>
+
+<ParamField body="prompt" type="string" required>
+  画面描述或编辑指令，去除首尾空白后最多 6500 个字符。
+</ParamField>
+
+<ParamField body="resolution" type="string">
+  `480p` / `1080p` / `4k`，默认 `1080p`。
+</ParamField>
+
+<ParamField body="duration" type="integer">
+  输出整数秒。文生视频与首尾帧支持 `5`–`16` 秒，多模态参考支持 `4`–`30` 秒（默认 `5` 秒）；编辑模式自动沿用原视频时长。
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  `16:9` / `9:16` / `4:3` / `3:4` / `21:9` / `1:1` / `auto`，文生默认 `16:9`，首尾帧默认 `auto`，编辑沿用原片画幅。
+</ParamField>
+
+<ParamField body="generate_audio" type="boolean">
+  是否生成同步音轨，默认 `true`（传 `false` 输出无声视频，不影响每秒单价）。
+</ParamField>
+
+<ParamField body="first_frame_image" type="string">
+  首帧图片链接（或传 `image_url`），可与 `last_frame_image` 组合或单独使用。
+</ParamField>
+
+<ParamField body="last_frame_image" type="string">
+  尾帧图片链接（或传 `end_image_url`），可单独传入或配合首帧使用。
+</ParamField>
+
+<ParamField body="reference_inputs" type="object[]">
+  多模态参考或编辑素材数组，每项含 `type`（`image` / `video` / `audio`）、`url` 及可选非负秒偏移 `start_time`。也可改用 `image_urls`、`video_urls`、`audio_urls`（与 `reference_inputs` 二选一）：图片单张上限 10 MB（最多 9 张，时长 >16 秒时最多 16 张），视频单条 2–16 秒且上限 30 MB（最多 3 条、总时长不超过 16 秒），音频单条 2–16 秒且上限 15 MB（最多 3 条、总时长不超过 16 秒）；参考总数不超过 12 个（时长 >16 秒时不超过 18 个）。
+</ParamField>
+
+<ParamField body="seed" type="integer">
+  随机种子，接受 `1`–`100000` 整数。
+</ParamField>
+
+## 计费和结果
+
+单价由输出分辨率档位（`480p` / `1080p` / `4k`）决定。**计费总秒数 = 输出时长（按秒向上取整）+ 参考视频总时长（按秒向上取整）**；参考图片与参考音频免费，是否开启音轨不改变单价。例如编辑一条 5 秒原片并产出 5 秒成片，按 10 秒计费。
+
+实时美元单价与调用前预估报价请以门户 [定价页](https://wave.qingbo.ai/pricing)、[模型目录](https://wave.qingbo.ai/explore) 或 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote) 为准。
+
+使用 `GET /v1/tasks/{task_id}` 查询任务状态；完成后读取持久化 CDN 视频地址 `result.videos[0].url` 及实际结算金额 `cost_usd`。

@@ -1,0 +1,113 @@
+---
+title: "Bach 1.0 Pro Film"
+description: "Built for film storyboarding and scene pre-visualization with text-to-video, first/last frames, multimodal references, and video editing up to 30s at 4K."
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+Video Rebirth's `bach-1.0-pro-film` is designed for cinematic storyboarding and scene pre-visualization. Anchor opening and closing compositions with first and last frames, choreograph blocking, camera movement, and lighting in the prompt, combine image/video/audio references for up to 30-second shots with synchronized sound, or directly edit an existing 5–16 second clip at up to 4K resolution.
+
+## Submit a task
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "bach-1.0-pro-film",
+  "action": "generate",
+  "prompt": "The last train slowly pulls away as the camera tracks a girl running along the platform. She stops abruptly and raises an orange camera toward someone waving from the window.",
+  "duration": 5,
+  "resolution": "1080p",
+  "aspect_ratio": "16:9",
+  "generate_audio": true
+}'
+```
+
+### Multimodal reference generation
+
+Images, videos, and audio clips are numbered separately starting from 1 in input order and referenced in the prompt via `@Image1`, `@Video1`, and `@Audio1`:
+
+```json
+{
+  "model": "bach-1.0-pro-film",
+  "action": "reference",
+  "duration": 8,
+  "resolution": "1080p",
+  "prompt": "Keep the street setting from @Image1, follow the camera push-in from @Video1, and layer in the ambient rain from @Audio1.",
+  "reference_inputs": [
+    { "type": "image", "url": "https://cdn.example.com/street.jpg" },
+    { "type": "video", "url": "https://cdn.example.com/shot.mp4" },
+    { "type": "audio", "url": "https://cdn.example.com/rain.wav", "start_time": 0.5 }
+  ]
+}
+```
+
+### Edit a video
+
+Pass `action: "edit"` (or `task: "r2v", "task_mode": "edit"`) with exactly one 5–16 second source video. Output duration and aspect ratio inherit the source clip automatically — omit `duration` and `aspect_ratio`:
+
+```json
+{
+  "model": "bach-1.0-pro-film",
+  "action": "edit",
+  "resolution": "1080p",
+  "prompt": "Replace the sky in @Video1 with a warm sunset while preserving camera motion.",
+  "reference_inputs": [
+    { "type": "video", "url": "https://cdn.example.com/clip.mp4" }
+  ]
+}
+```
+
+## Parameters
+
+<ParamField body="model" type="string" required>
+  `bach-1.0-pro-film`
+</ParamField>
+
+<ParamField body="action" type="string">
+  `generate` (text-to-video or frames) / `reference` (multimodal reference) / `edit` (video editing). Inferred automatically from attached media when omitted.
+</ParamField>
+
+<ParamField body="prompt" type="string" required>
+  Scene description or edit instruction, up to 6,500 characters after trimming.
+</ParamField>
+
+<ParamField body="resolution" type="string">
+  `480p` / `1080p` / `4k`. Default `1080p`.
+</ParamField>
+
+<ParamField body="duration" type="integer">
+  Output duration in whole seconds: `5`–`16` for text-to-video and frame generation, `4`–`30` for reference generation (default `5`). Video edits inherit the source duration.
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  `16:9` / `9:16` / `4:3` / `3:4` / `21:9` / `1:1` / `auto`. Defaults to `16:9` for text-to-video, `auto` for frame generation, and source aspect ratio for edits.
+</ParamField>
+
+<ParamField body="generate_audio" type="boolean">
+  Whether to synthesize synchronized audio. Default `true` (audio does not change per-second rates).
+</ParamField>
+
+<ParamField body="first_frame_image" type="string">
+  First-frame image URL (or `image_url`).
+</ParamField>
+
+<ParamField body="last_frame_image" type="string">
+  Last-frame image URL (or `end_image_url`), usable on its own or paired with a first frame.
+</ParamField>
+
+<ParamField body="reference_inputs" type="object[]">
+  Array of reference or edit inputs (`type`: `image` / `video` / `audio`, `url`, and optional nonnegative `start_time` in seconds), or pass `image_urls`, `video_urls`, and `audio_urls` instead. Images: up to 10 MB each (max 9, or 16 when `duration > 16`). Videos: MP4/MOV up to 30 MB each (max 3 clips, 2–16s each, ≤ 16s combined). Audio: MP3/WAV up to 15 MB each (max 3 clips, 2–16s each, ≤ 16s combined). Max 12 total references (or 18 when `duration > 16`).
+</ParamField>
+
+<ParamField body="seed" type="integer">
+  Optional integer seed from `1` to `100000`.
+</ParamField>
+
+## Pricing and results
+
+Per-second rates depend on the output `resolution` tier (`480p` / `1080p` / `4k`). **Billable duration equals output duration (rounded up to whole seconds) plus combined reference video duration (rounded up separately)**; reference images and reference audio are free, and audio generation does not change the rate. Editing a 5-second source clip produces a 5-second output and bills 10 seconds in total.
+
+See live USD rates and pre-call estimates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), in the [model catalog](https://wave.qingbo.ai/explore), or via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote).
+
+Poll `GET /v1/tasks/{task_id}`. On completion, read the persisted CDN video URL from `result.videos[0].url` and the settled charge from `cost_usd`.

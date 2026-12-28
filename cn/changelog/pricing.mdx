@@ -6,6 +6,9 @@ title: "价格调整"
 **实时美元单价唯一入口**：文档不再写死任何静态美元价格数字。所有模型的当前实时美元单价、阶梯档位、分组倍率及调用前预估，请统一访问门户 [定价页](https://wave.qingbo.ai/pricing)、[模型目录](https://wave.qingbo.ai/explore)，或调用 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote) 与 `GET /v1/models`。
 </Note>
 
+<Update label="2026-12-28" description="Bach 1.0 Pro Film 与 Bach 1.0 Pro Ads 上线计费说明">
+- **`bach-1.0-pro-film` / `bach-1.0-pro-ads`**：两款同价，按输出分辨率档位（`480p` / `1080p` / `4k`）计费；计费时长等于输出时长与参考视频总时长各自按秒向上取整后相加（编辑 5 秒原片按 10 秒计费），参考图与参考音频免费。实时美元单价见 [定价页](https://wave.qingbo.ai/pricing)。
+</Update>
 <Update label="2026-12-25" description="文档去固定价格化与 Claude Opus 5.6 / Sonnet 5.6 上线">
 - **全站文档实时查价统一**：移除历史变更日志与媒体文档页中的静态美元价格表格，统一指向 [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing) 与报价接口实时查价。
 - **Claude Opus 5.6 & Sonnet 5.6 上线（`claude-opus-5-6` / `claude-sonnet-5-6`）**：按输入、输出、缓存读取、5 分钟/1 小时缓存写入及 `web_search_20250305` 联网搜索分项计费，实时单价见 [定价页](https://wave.qingbo.ai/pricing)。

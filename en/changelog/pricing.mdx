@@ -6,6 +6,9 @@ title: "Pricing Updates"
 **Single Source for Live USD Pricing**: Static dollar tables and hardcoded USD rates have been removed from documentation. Check live retail USD rates, tier schedules, group multipliers, and pre-call estimates at [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), [wave.qingbo.ai/explore](https://wave.qingbo.ai/explore), via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote), or on `GET /v1/models`.
 </Note>
 
+<Update label="2026-12-28" description="Bach 1.0 Pro Film & Bach 1.0 Pro Ads billing structure">
+- **`bach-1.0-pro-film` / `bach-1.0-pro-ads`**: Identical per-second tier structure across `480p`, `1080p`, and `4k`; billable duration equals output duration plus total reference video duration (each rounded up to whole seconds — editing a 5-second source clip bills 10 seconds), while reference images and audio are free. Check live USD rates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing).
+</Update>
 <Update label="2026-12-25" description="Live pricing unification & Claude Opus 5.6 / Sonnet 5.6 launch">
 - **Documentation Live Pricing Unification**: Removed static hardcoded USD figures across changelog and media reference pages; all live retail rates are now served at [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing) and the portal quote endpoint.
 - **Claude Opus 5.6 & Sonnet 5.6 (`claude-opus-5-6` / `claude-sonnet-5-6`)**: Billed on input, output, cache read, 5-minute / 1-hour cache writes, and `web_search_20250305` searches; check live USD rates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing).

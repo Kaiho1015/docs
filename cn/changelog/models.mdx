@@ -2,6 +2,12 @@
 title: "模型动态"
 ---
 
+<Update label="2026-12-28" description="Bach 1.0 Pro Film 与 Bach 1.0 Pro Ads 双视频模型上线">
+**Video Rebirth 影视分镜模型 `bach-1.0-pro-film` 与商品广告模型 `bach-1.0-pro-ads` 正式上线**
+
+- **视频 · `bach-1.0-pro-film` / `bach-1.0-pro-ads`**：统一通过 `POST /v1/tasks` 调用，最高输出 **4K 有声视频**。文生视频与首尾帧模式支持 `5`–`16` 秒（`bach-1.0-pro-ads` 支持单传尾帧定格商品亮相位置），多模态参考模式支持 `4`–`30` 秒（支持图/视频/音频混合引用 `@Image1`、`@Video1`、`@Audio1`），并支持对 5–16 秒既有原片直接编辑。按输出分辨率档位（`480p` / `1080p` / `4k`）及「输出秒数 + 参考视频秒数（各自向上取整）」计费，参考图与参考音频免费。实时单价见 [定价页](https://wave.qingbo.ai/pricing)，参数说明见 [Bach 1.0 Pro Film](/cn/api-reference/video/bach-1.0-pro-film) 与 [Bach 1.0 Pro Ads](/cn/api-reference/video/bach-1.0-pro-ads)。
+</Update>
+
 <Update label="2026-12-25" description="Claude Opus 5.6 与 Claude Sonnet 5.6 上线，OpenAI TTS 2027-01-06 停服公告">
 **Anthropic 新一代旗舰 `claude-opus-5-6` 与均衡主力 `claude-sonnet-5-6` 正式上线**
 

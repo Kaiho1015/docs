@@ -43,7 +43,7 @@ $key = Read-Host "WaveAPI API Key" -AsSecureString
 编辑 `~/.codex/config.toml`（Windows：`%USERPROFILE%\.codex\config.toml`）：
 
 ```toml
-model = "gpt-5.4"
+model = "gpt-6.3-astra"
 model_provider = "waveapi"
 
 [model_providers.waveapi]
@@ -80,7 +80,7 @@ codex exec "用一句话介绍你自己"
 在 Codex 中用 `/model` 切换，或启动时指定：
 
 ```bash
-codex -m claude-sonnet-5
+codex -m claude-sonnet-5-6
 ```
 
 ## 生成图像与视频

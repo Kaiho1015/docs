@@ -1,0 +1,96 @@
+---
+title: "Bach 1.0 Pro Ads"
+description: "Built for product launches and commercial ads with last-frame product reveals, multimodal references, and video editing up to 30s at 4K."
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+Video Rebirth's `bach-1.0-pro-ads` is tuned for product showcases and commercial advertising. Upload a product photo or supply a standalone last frame to lock the final hero reveal while guiding light sweeps across metal, leather, or glass textures; it also supports multimodal reference generation up to 30 seconds and 5–16 second video editing with audio at up to 4K.
+
+## Submit a task
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "bach-1.0-pro-ads",
+  "action": "generate",
+  "prompt": "Start on a macro close-up of the metallic shutter button, sweep warm light across the orange leather body, and pull back smoothly to reveal the camera front.",
+  "last_frame_image": "https://cdn.example.com/orange-camera.png",
+  "duration": 5,
+  "resolution": "1080p",
+  "generate_audio": true
+}'
+```
+
+### Multimodal product showcase
+
+```json
+{
+  "model": "bach-1.0-pro-ads",
+  "action": "reference",
+  "duration": 8,
+  "resolution": "4k",
+  "aspect_ratio": "9:16",
+  "prompt": "Orbit around the bottle in @Image1 highlighting condensation droplets, matching the pacing of @Video1 with crisp ambient sound from @Audio1.",
+  "reference_inputs": [
+    { "type": "image", "url": "https://cdn.example.com/bottle.png" },
+    { "type": "video", "url": "https://cdn.example.com/camera-move.mp4" },
+    { "type": "audio", "url": "https://cdn.example.com/sfx.wav" }
+  ]
+}
+```
+
+## Parameters
+
+<ParamField body="model" type="string" required>
+  `bach-1.0-pro-ads`
+</ParamField>
+
+<ParamField body="action" type="string">
+  `generate` (text-to-video or first/last frames) / `reference` (multimodal reference) / `edit` (video editing).
+</ParamField>
+
+<ParamField body="prompt" type="string" required>
+  Product shot description or edit instruction, up to 6,500 characters after trimming.
+</ParamField>
+
+<ParamField body="resolution" type="string">
+  `480p` / `1080p` / `4k`. Default `1080p`.
+</ParamField>
+
+<ParamField body="duration" type="integer">
+  Output duration in whole seconds: `5`–`16` for text-to-video and frame generation, `4`–`30` for reference generation (default `5`). Video edits inherit the source duration.
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  `16:9` / `9:16` / `4:3` / `3:4` / `21:9` / `1:1` / `auto`. Defaults to `16:9` for text-to-video, `auto` for frame generation, and source aspect ratio for edits.
+</ParamField>
+
+<ParamField body="generate_audio" type="boolean">
+  Whether to synthesize synchronized audio. Default `true`.
+</ParamField>
+
+<ParamField body="first_frame_image" type="string">
+  First-frame image URL (or `image_url`).
+</ParamField>
+
+<ParamField body="last_frame_image" type="string">
+  Last-frame image URL (or `end_image_url`). **Can be passed alone without a first frame** to lock the final product hero shot.
+</ParamField>
+
+<ParamField body="reference_inputs" type="object[]">
+  Array of reference or edit inputs (`type`: `image` / `video` / `audio`, `url`, optional `start_time` in seconds), or pass `image_urls`, `video_urls`, and `audio_urls` instead. Media format and count limits match [Bach 1.0 Pro Film](/en/api-reference/video/bach-1.0-pro-film).
+</ParamField>
+
+<ParamField body="seed" type="integer">
+  Optional integer seed from `1` to `100000`.
+</ParamField>
+
+## Pricing and results
+
+`bach-1.0-pro-ads` shares the same rate structure as `bach-1.0-pro-film`: per-second tiers by output `resolution` (`480p` / `1080p` / `4k`), where **billable seconds = ceil(output seconds) + ceil(total reference video seconds)**, and reference images/audio are free.
+
+See live USD rates and pre-call estimates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), in the [model catalog](https://wave.qingbo.ai/explore), or via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote).
+
+Poll `GET /v1/tasks/{task_id}`. On completion, read `result.videos[0].url` and the final charge in `cost_usd`.
