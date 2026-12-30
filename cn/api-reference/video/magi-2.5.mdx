@@ -1,0 +1,86 @@
+---
+title: "MAGI-2.5"
+description: "生成 4–30 秒固定 1080p 有声视频，支持文生、首尾帧及最高 50 图 + 10 视频 + 10 音频多模态参考。"
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+`magi-2.5` 是 Sand AI 推出的 1080p 有声视频模型，单次支持 `4–30` 秒，默认生成对白、音效与环境声，支持文生视频、首尾帧图生视频与大规模多模态参考生视频。
+
+## 快速开始
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: magi-2.5-example-001" \
+  -d '{
+  "model": "magi-2.5",
+  "action": "generate",
+  "prompt": "清晨湖面上一只黄色纸船慢慢漂远，水声轻柔，远处有鸟鸣。",
+  "duration": 5,
+  "aspect_ratio": "16:9",
+  "generate_audio": true
+}'
+```
+
+## 模式与参考素材上限
+
+| 模式 | 输入要求 | 支持画幅 |
+|---|---|---|
+| 文生视频 | 仅传 `prompt` 与可选通用参数 | `16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9` |
+| 首尾帧图生视频 | 1–2 张 `image_urls`（或 `first_frame_image` / 可选 `last_frame_image`） | `16:9`、`9:16`、`1:1`、`4:3`、`3:4`（**不支持 `21:9`**） |
+| 多模态参考 | 设 `omni_reference_task_type: "reference"`，最多 **50 张图片、10 段视频、10 段音频**（视频/音频各 2–30 秒，各自合计 ≤ 30 秒） | `16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9` |
+
+## 请求参数
+
+<ParamField body="model" type="string" required>
+  固定为 `magi-2.5`。
+</ParamField>
+
+<ParamField body="prompt" type="string" required>
+  必填，最长 15,000 字符。
+</ParamField>
+
+<ParamField body="duration" type="integer" default="5">
+  输出时长，整数 `4`–`30` 秒。
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string" default="16:9">
+  图生视频省略时自动匹配首帧比例，且不支持 `21:9`。
+</ParamField>
+
+<ParamField body="generate_audio" type="boolean" default="true">
+  默认开启原生声音；设为 `false` 关闭声音不降价。
+</ParamField>
+
+<ParamField body="omni_reference_task_type" type="string">
+  参考生视频模式传 `"reference"`。
+</ParamField>
+
+<ParamField body="image_urls" type="string[]">
+  首尾帧最多 2 张；多模态参考最多 50 张（JPEG / PNG / WebP 公网直链）。
+</ParamField>
+
+<ParamField body="video_urls" type="string[]">
+  最多 10 段 MP4 / MOV 参考视频，每段 2–30 秒、合计 ≤ 30 秒。
+</ParamField>
+
+<ParamField body="audio_urls" type="string[]">
+  最多 10 段 MP3 / WAV 参考音频，每段 2–30 秒、合计 ≤ 30 秒。
+</ParamField>
+
+<ParamField body="seed" type="integer">
+  随机种子，范围 `0`–`2147483647`。
+</ParamField>
+
+<ParamField body="nsfw_check" type="boolean" default="false">
+  提交前执行内容审核。
+</ParamField>
+
+本模型固定输出 `1080p`，不接受 `resolution` 的其他取值以及 `negative_prompt`、`watermark`、`enhance_prompt`。
+
+## 计费与迁移提示
+
+- **与 `magi-2` 的重要计费差异**：`magi-2.5` 的**参考视频按源视频时长另行计费**（每段四舍五入至整秒后相加），与成片输出时长分项计算。提交时未显式传入 `input_video_seconds` 的，网关按参考视频 30 秒上限保守预扣，完成后按实测时长多退少补。
+- 参考图片、参考音频、画幅与关闭声音均不额外收费或降价。
+- 实时单价与调用前预估请统一查看 [定价页](https://wave.qingbo.ai/pricing)、[模型市场](https://wave.qingbo.ai/explore) 或调用 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote)。

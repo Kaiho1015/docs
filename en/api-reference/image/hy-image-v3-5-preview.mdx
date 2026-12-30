@@ -34,13 +34,15 @@ Submission returns a task_id. Use [`GET /v1/tasks/{task_id}`](/en/api-reference/
 | `action` | generate / edit | generate creates an image without references; edit requires references. |
 | `prompt` | string | Required description or editing instruction, in Chinese or English. |
 | `image_urls` | string[] | 1–5 publicly accessible references for edit. |
-| `resolution` | 1k / 2k / 4k | Defaults to 1k. |
+| `resolution` | 1k / 2k / 4k | Defaults to 1k. 1K and 2K share the same tier; exact pixels bill by the shorter side. |
+| `width` / `height` | integer | Paired exact pixel dimensions (`256`–`8192` each, `width × height ≤ 8,294,400`); overrides `size` and `resolution`. |
+| `size` | string | Aspect ratio or exact `WxH` pixel string (e.g. `2000x1104`). |
 | `aspect_ratio` | string | Defaults to auto; supports 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9 and 21:9. auto uses a square for text generation and follows the reference for edits. |
 | `negative_prompt` | string | Optional description of unwanted content. |
 | `seed` | integer | Non-negative integer; omitted or 0 selects a random seed. |
 | `n` | 1 | One image per task. |
 
-Use resolution and aspect_ratio to select output specifications. width, height and exact-pixel size are not supported on this route.
+With exact pixel dimensions (`width` + `height` or `size: "WxH"`), billing follows the **shorter side**: `≤ 1024` maps to `1k`, `1025–2048` maps to `2k`, and `> 2048` maps to `4k`.
 
 ## Reference-image editing
 

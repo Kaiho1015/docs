@@ -34,13 +34,15 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 | `action` | generate / edit | generate 文生图不接受参考图；edit 编辑须提供参考图。 |
 | `prompt` | string | 必填，中英文图片描述或编辑指令。 |
 | `image_urls` | string[] | edit 时 1–5 张公网可访问的参考图。 |
-| `resolution` | 1k / 2k / 4k | 默认 1k。 |
+| `resolution` | 1k / 2k / 4k | 默认 1k。1K 与 2K 同价，自定义像素按短边落档。 |
+| `width` / `height` | integer | 成对传入自定义像素宽高（各 `256`–`8192`，总像素 ≤ `8,294,400`），优先级高于 `size` 与 `resolution`。 |
+| `size` | string | 可传比例或 `WxH` 精确像素字符串（如 `2000x1104`）。 |
 | `aspect_ratio` | string | 默认 auto；支持 1:1、2:3、3:2、3:4、4:3、4:5、5:4、9:16、16:9、21:9。auto 在文生时默认正方形，编辑时跟随参考图。 |
 | `negative_prompt` | string | 可选，描述不希望出现的内容。 |
 | `seed` | integer | 非负整数；省略或 0 随机生成。 |
 | `n` | 1 | 每次返回 1 张图片。 |
 
-此线路使用 resolution 和 aspect_ratio 选择输出规格，暂不支持 width、height 或像素字符串 size。
+使用自定义宽高像素（`width` + `height` 或 `size: "WxH"`）时，按输出图片**短边**归档定价：短边 `≤ 1024` 归入 `1k`，`1025–2048` 归入 `2k`，`> 2048` 归入 `4k`。
 
 ## 参考图编辑
 

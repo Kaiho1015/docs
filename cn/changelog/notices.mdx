@@ -2,6 +2,16 @@
 title: "运营公告"
 ---
 
+<Update label="2026-12-30" description="多模态新模型与能力升级预告 + 2027-01-01 费率联动说明">
+- **新模型与能力升级**：
+  - **`midjourney` V9**：支持 `version: "v9"`（仅 `fast`）、思考模式（`thinking`）、原生高清（`hd`）及两者叠加组合，支持参考图比例自动跟随与选图后 4K 放大。详见 [Midjourney](/cn/api-reference/image/midjourney)。
+  - **`minimax-h3-highspeed`**：4–15 秒 480P / 768P 有声视频，支持单首帧、单尾帧、首尾帧及最多 9 图 / 3 视频 / 3 音频参考。计费时长 = 成片时长 + 参考视频总时长（前 5 张图片免费，超额另计）。详见 [MiniMax H3 Highspeed](/cn/api-reference/video/minimax-h3-highspeed)。
+  - **`hy-image-v3.5-preview` 自定义像素**：新增成对 `width` / `height` 与 `WxH` 像素规格，按输出短边归档（≤1024 → 1K，1025–2048 → 2K，>2048 → 4K；1K 与 2K 同价）。详见 [HY Image 3.5 Preview](/cn/api-reference/image/hy-image-v3-5-preview)。
+  - **`kling-v4.5-preview` 多图参考**：新增 `1–9` 张参考图（`image_with_roles` 或 `image_urls`，用 `@Image1`..`@Image9` 指代），参考图与音轨不另收费。详见 [Kling 4.5 Preview](/cn/api-reference/video/kling-v4.5-preview)。
+  - **`magi-2.5`**：4–30 秒固定 1080p 有声视频，支持最多 50 张参考图、10 段参考视频与 10 段参考音频；**参考视频按源时长另行计费**，参考图与音频免费。详见 [MAGI-2.5](/cn/api-reference/video/magi-2.5)。
+- **2027-01-01 12:00（UTC+8）费率调整预告**：随着上游限时促销结束，`gemini-3.8-flash`、`gemini-3.7-flash`、`gemini-3.6-flash` 与 `flux-3.1-image` 将同步复核并调整调用单价。具体实时费率与调用前预估请统一在 [定价页](https://wave.qingbo.ai/pricing) 与 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote) 查看。
+</Update>
+
 <Update label="2026-12-25" description="OpenAI TTS 停服更正（2027-01-06）、Claude 5.6 上线与文档实时查价统一">
 - **上游停用预告更正（OpenAI TTS）**：OpenAI 已于 **2026 年 10 月 1 日** 正式公告，`tts-1`、`tts-1-hd` 及 `gpt-4o-mini-tts`（含快照 `gpt-4o-mini-tts-2025-03-20`、`gpt-4o-mini-tts-2025-12-15`）将于 **2027 年 1 月 6 日** 停止服务；原 2026-09-08 转写停用公告中“不影响 `gpt-4o-mini-tts`”的表述同步更正。官方建议迁移至 `gpt-realtime-2.1-mini`（需接入 Realtime API，无法沿用 `/v1/audio/speech` 原端点），清波 API 将于 **2027-01-06** 随上游同步下架受影响 TTS 型号，请提前规划接口改造。详见 [TTS 文字转语音](/cn/api-reference/audio/tts)。
 - **新模型上线 · Claude Opus 5.6 与 Sonnet 5.6**：新增 `claude-opus-5-6` 与 `claude-sonnet-5-6`，支持 1M 上下文、128K 输出、始终开启自适应思考（默认思考档位 `medium`，支持 `low` / `medium` / `high` / `xhigh` / `max`）、JSON Schema 结构化输出、Web Search（`web_search_20250305`）以及 5 分钟 / 1 小时提示词缓存写入。详见 [文本模型总览](/cn/api-reference/text/overview)。

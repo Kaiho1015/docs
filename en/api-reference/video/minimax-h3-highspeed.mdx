@@ -1,0 +1,95 @@
+---
+title: "MiniMax H3 Highspeed"
+description: "Generate 4–15s 480P / 768P videos with audio using a single first or last frame, start/end frames, or multimodal references."
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+`minimax-h3-highspeed` is MiniMax's high-speed multimodal video generation model with native synchronized audio. It supports text-to-video, first-frame-only or last-frame-only image-to-video, start-and-end frame transitions, and multimodal reference generation.
+
+## Quick start
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: minimax-h3-highspeed-example-001" \
+  -d '{
+  "model": "minimax-h3-highspeed",
+  "action": "generate",
+  "prompt": "A ginger cat walks across a sunlit wooden floor as the camera tracks smoothly.",
+  "duration": 5,
+  "resolution": "768p",
+  "aspect_ratio": "16:9"
+}'
+```
+
+## Single last frame & multimodal references
+
+- **Last-frame-only I2V**: Send `last_frame_image` alone (without `first_frame_image`) to land on an exact ending frame, or pair both `first_frame_image` and `last_frame_image`.
+- **Multimodal references**: Combine `image_urls` (up to 9), `video_urls` (up to 3 clips, 2–15s each, ≤ 15s total), and `audio_urls` (up to 3 clips, 2–15s each, ≤ 15s total), up to 12 assets total. Reference audio requires at least one reference image or video. Frame inputs cannot be combined with reference arrays.
+
+```json
+{
+  "model": "minimax-h3-highspeed",
+  "action": "generate",
+  "prompt": "Have the character from the image walk down a street following the reference camera motion and voice rhythm.",
+  "image_urls": ["https://cdn.example.com/character.png"],
+  "video_urls": ["https://cdn.example.com/motion.mp4"],
+  "audio_urls": ["https://cdn.example.com/voice.mp3"],
+  "duration": 5,
+  "resolution": "768p",
+  "aspect_ratio": "16:9"
+}
+```
+
+## Parameters
+
+<ParamField body="model" type="string" required>
+  Exact model ID: `minimax-h3-highspeed`.
+</ParamField>
+
+<ParamField body="prompt" type="string" required>
+  Scene and audio description, up to 7,000 characters.
+</ParamField>
+
+<ParamField body="duration" type="integer" default="5">
+  Output duration in integer seconds (`4`–`15`).
+</ParamField>
+
+<ParamField body="resolution" type="string" default="768p">
+  Output resolution: `480p` or `768p`.
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  Supports `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, and `adaptive`. Defaults to `16:9` for text-to-video; frame modes follow the input frame ratio.
+</ParamField>
+
+<ParamField body="first_frame_image" type="string">
+  Public HTTP(S) URL for the opening frame. Can be supplied alone or with `last_frame_image`.
+</ParamField>
+
+<ParamField body="last_frame_image" type="string">
+  Public HTTP(S) URL for the ending frame. Can be supplied alone or with `first_frame_image`.
+</ParamField>
+
+<ParamField body="image_urls" type="string[]">
+  Public URLs for up to 9 reference images.
+</ParamField>
+
+<ParamField body="video_urls" type="string[]">
+  Public URLs for up to 3 reference videos (2–15s each, ≤ 15s combined).
+</ParamField>
+
+<ParamField body="audio_urls" type="string[]">
+  Public URLs for up to 3 reference audio clips (2–15s each, ≤ 15s combined). Requires at least one image or video reference.
+</ParamField>
+
+<ParamField body="nsfw_check" type="boolean" default="false">
+  Run pre-submission content moderation.
+</ParamField>
+
+## Billing and results
+
+- **Billable duration = output duration + total reference video duration.** Reference videos bill at the same resolution rate as generated output. When reference video duration is omitted at submission, the gateway reserves the 15-second ceiling and settles to actual measured duration on completion.
+- **Images & audio:** The first 5 images across frames and `image_urls` are free; each additional image incurs the extra reference image charge. Reference audio is free.
+- Check live rates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), [wave.qingbo.ai/explore](https://wave.qingbo.ai/explore), or via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote). Poll `GET /v1/tasks/{task_id}` for `result.videos[0].url` and settled `cost_usd`.

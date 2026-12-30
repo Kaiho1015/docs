@@ -44,11 +44,19 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 </ParamField>
 
 <ParamField body="image_urls" type="string[]">
-  Up to 2 images. Supply directly accessible URLs.
+  1–2 images for frame mode; up to 9 images for multi-image reference mode (`action: "reference"` or 3–9 URLs), referenced as `@Image1`, `@Image2`, etc. Reference images carry no extra charge.
+</ParamField>
+
+<ParamField body="image_with_roles" type="object[]">
+  Explicit role entries: 1–9 items with `role: "reference_image"`, or one `first_frame` with optional `last_frame`. Cannot mix reference images with frames or other image fields.
 </ParamField>
 
 <ParamField body="duration" type="integer">
-  3–45 seconds. Defaults to 5.
+  3–45 seconds. Defaults to 5 (alias `seconds` accepted; values must match if both are supplied).
+</ParamField>
+
+<ParamField body="nsfw_check" type="boolean">
+  Optional pre-submission content moderation.
 </ParamField>
 
 <ParamField body="first_frame_image" type="string">

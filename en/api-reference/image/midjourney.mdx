@@ -108,7 +108,7 @@ A successful submission returns a `task_id`. Retrieve the result with [`GET /v1/
 </ParamField>
 
 <ParamField body="version" type="string">
-  Midjourney model version: `v5.1`, `v5.2`, `v6.1`, `v7`, `v8.1`, `v8.2`, `niji6` or `niji7`. Chained actions inherit the version of their source task.
+  Midjourney model version: `v5.1`, `v5.2`, `v6.1`, `v7`, `v8.1`, `v8.2`, `v9` (or `9`), `niji6`, `niji7` or `niji8`. Chained actions inherit the version of their source task.
 </ParamField>
 
 <ParamField body="ref_task_id" type="string">
@@ -196,7 +196,11 @@ A successful submission returns a `task_id`. Retrieve the result with [`GET /v1/
 </ParamField>
 
 <ParamField body="hd" type="boolean">
-  `imagine` only. HD output (`--hd`), `v8.1` and `v8.2` only.
+  `imagine` only. Native HD output (`--hd`), supported on `v9`, `v8.1`, `v8.2` and `niji8` (cannot be combined with `draft`). On `v9`, HD uses a separate pricing tier and can be combined with `thinking`.
+</ParamField>
+
+<ParamField body="thinking" type="boolean">
+  `imagine` on `v9` only. Enables thinking mode to analyze prompts and multi-subject placement before rendering. Can be combined with `hd`; single and combined flags use separate pricing tiers.
 </ParamField>
 
 <ParamField body="stop" type="integer">
@@ -222,11 +226,12 @@ This model does not support `n`, `resolution` or `quality`. Any other parameter 
 | Source task of `zoom`, `pan` and `inpaint` | Must be the single image produced by `upscale`; upscale a grid first |
 | `pan` | Supported on `v6.1`, `v7`, `v8.1`, `v8.2` and `niji6` |
 | `remix-strong` and `remix-subtle` | The source task must be `v8.1` or `v8.2` |
+| `v9` speed & ratio | `v9` accepts `fast` only (`relax` returns `400`; omitted or `turbo` runs as `fast`). When reference images are sent without `aspect_ratio`, output follows the first reference image. Selected V9 images support 4K upscale (billed separately) |
 | `inpaint` | Produces no image on its own; call `modal` with a mask to finish it |
 
 ## Pricing
 
-Billed at a **fixed price per call** across two dimensions: the **action** and the **`speed` tier**. Every action has its own price, and `relax`, `fast` and `turbo` price differently within one action. An `imagine` call returns four images and is billed once, not per image.
+Billed at a **fixed price per call** across **action**, **`speed` tier**, and **`v9` `hd` / `thinking` combinations** (`v9-fast`, `v9-hd-fast`, `v9-thinking-fast`, `v9-hd-thinking-fast`). An `imagine` call returns four images and is billed once, not per image.
 
 Live rates are available via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote) and in the console's Model Market. The actual USD charge for a call is the `cost_usd` field on the task response (6-decimal USD).
 

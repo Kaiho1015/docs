@@ -44,11 +44,19 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 </ParamField>
 
 <ParamField body="image_urls" type="string[]">
-  最多 2 张图片，使用可直接访问的链接。
+  首尾帧模式传 1–2 张图片；多图参考模式（`action: "reference"` 或传 3–9 张图片）最多 9 张，提示词按顺序用 `@Image1`、`@Image2` 等指代。参考图片不额外收费。
+</ParamField>
+
+<ParamField body="image_with_roles" type="object[]">
+  显式角色数组：1–9 项 `role: "reference_image"`，或 1 项 `first_frame` + 可选 `last_frame`。参考图与帧图互斥，不可与 `image_urls` / 首尾帧字段混用。
 </ParamField>
 
 <ParamField body="duration" type="integer">
-  3–45 秒，默认 5 秒。
+  3–45 秒，默认 5 秒（兼容别名 `seconds`，同传时须相等）。
+</ParamField>
+
+<ParamField body="nsfw_check" type="boolean">
+  可选，提交前执行内容审核。
 </ParamField>
 
 <ParamField body="first_frame_image" type="string">

@@ -1,0 +1,95 @@
+---
+title: "MiniMax H3 Highspeed"
+description: "生成 4–15 秒 480P / 768P 有声视频，支持单首帧、单尾帧、首尾帧及多模态参考。"
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+`minimax-h3-highspeed` 是 MiniMax H3 系列的高速多模态视频生成模型，默认生成同步音轨，支持文生视频、单首帧或单尾帧图生视频、首尾帧过渡与多模态参考生视频。
+
+## 快速开始
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: minimax-h3-highspeed-example-001" \
+  -d '{
+  "model": "minimax-h3-highspeed",
+  "action": "generate",
+  "prompt": "一只橘猫走过阳光洒满的木地板，镜头平稳跟随。",
+  "duration": 5,
+  "resolution": "768p",
+  "aspect_ratio": "16:9"
+}'
+```
+
+## 单尾帧与多模态参考
+
+- **单尾帧图生视频**：仅传 `last_frame_image`（无需 `first_frame_image`），即可将画面收束至指定结尾帧；也可同时传入 `first_frame_image` 与 `last_frame_image`。
+- **多模态参考**：支持 `image_urls`（最多 9 张）、`video_urls`（最多 3 段，每段 2–15 秒、合计 ≤ 15 秒）与 `audio_urls`（最多 3 段，每段 2–15 秒、合计 ≤ 15 秒），三类参考合计最多 12 份。传参考音频时至少须同时提供一张参考图或一段参考视频；帧图模式与参考素材模式互斥。
+
+```json
+{
+  "model": "minimax-h3-highspeed",
+  "action": "generate",
+  "prompt": "让参考图中的角色跟随参考视频运镜沿街行走，并使用参考音频引导人声节奏。",
+  "image_urls": ["https://cdn.example.com/character.png"],
+  "video_urls": ["https://cdn.example.com/motion.mp4"],
+  "audio_urls": ["https://cdn.example.com/voice.mp3"],
+  "duration": 5,
+  "resolution": "768p",
+  "aspect_ratio": "16:9"
+}
+```
+
+## 请求参数
+
+<ParamField body="model" type="string" required>
+  固定为 `minimax-h3-highspeed`。
+</ParamField>
+
+<ParamField body="prompt" type="string" required>
+  画面与声音描述，最长 7,000 字符。
+</ParamField>
+
+<ParamField body="duration" type="integer" default="5">
+  输出时长，整数 `4`–`15` 秒。
+</ParamField>
+
+<ParamField body="resolution" type="string" default="768p">
+  输出分辨率：`480p` 或 `768p`。
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  支持 `21:9`、`16:9`、`4:3`、`1:1`、`3:4`、`9:16`、`adaptive`。文生视频默认 `16:9`；帧图模式自动跟随输入帧比例。
+</ParamField>
+
+<ParamField body="first_frame_image" type="string">
+  首帧公网 HTTP(S) 图片 URL，可单独传入或与 `last_frame_image` 搭配。
+</ParamField>
+
+<ParamField body="last_frame_image" type="string">
+  尾帧公网 HTTP(S) 图片 URL，可单独传入或与 `first_frame_image` 搭配。
+</ParamField>
+
+<ParamField body="image_urls" type="string[]">
+  参考图公网 URL 数组，最多 9 张。
+</ParamField>
+
+<ParamField body="video_urls" type="string[]">
+  参考视频公网 URL 数组，最多 3 段，每段 2–15 秒、总时长不超过 15 秒。
+</ParamField>
+
+<ParamField body="audio_urls" type="string[]">
+  参考音频公网 URL 数组，最多 3 段，每段 2–15 秒、总时长不超过 15 秒；须与参考图或参考视频同传。
+</ParamField>
+
+<ParamField body="nsfw_check" type="boolean" default="false">
+  提交前执行内容审核。
+</ParamField>
+
+## 计费与结果
+
+- **计费时长 = 成片输出时长 + 参考视频总时长**；参考视频与成片同档计价。提交时未显式声明参考视频秒数的，网关按参考视频上限保守预扣，完成后按实测时长多退少补。
+- **参考图与参考音频**：首帧、尾帧与参考图合计前 5 张免费，第 6 张起按超额参考图单价另计；参考音频免费。
+- 实时单价与调用前预估请统一查看 [定价页](https://wave.qingbo.ai/pricing)、[模型市场](https://wave.qingbo.ai/explore) 或调用 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote)。完成后通过 `GET /v1/tasks/{task_id}` 获取 `result.videos[0].url` 与终态 `cost_usd`。

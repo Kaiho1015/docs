@@ -2,6 +2,16 @@
 title: "Service Notices"
 ---
 
+<Update label="2026-12-30" description="Multimodal launches, capability upgrades & 2027-01-01 rate review">
+- **New models & upgrades**:
+  - **`midjourney` V9**: Adds `version: "v9"` (`fast` only), `thinking`, native `hd`, and combined `hd + thinking` tiers, automatic reference aspect-ratio inheritance, and 4K upscale notes. See [Midjourney](/en/api-reference/image/midjourney).
+  - **`minimax-h3-highspeed`**: 4–15s 480P / 768P video with synchronized audio, single first/last frame control, and up to 9 images / 3 videos / 3 audio clips. Billable duration equals output duration plus total reference video duration (first 5 images free; extra images billed separately). See [MiniMax H3 Highspeed](/en/api-reference/video/minimax-h3-highspeed).
+  - **`hy-image-v3.5-preview` exact pixels**: Supports paired `width`/`height` and `WxH` pixel dimensions, tiered by shorter side (≤1024 → 1K, 1025–2048 → 2K, >2048 → 4K; 1K and 2K share the same tier). See [HY Image 3.5 Preview](/en/api-reference/image/hy-image-v3-5-preview).
+  - **`kling-v4.5-preview` multi-image references**: Adds `1–9` reference images (`image_with_roles` or `image_urls`, referenced via `@Image1`..`@Image9`) with no extra charge for reference images or audio. See [Kling 4.5 Preview](/en/api-reference/video/kling-v4.5-preview).
+  - **`magi-2.5`**: 4–30s fixed 1080p video with default audio and up to 50 images, 10 videos, and 10 audio clips; **reference videos bill separately by source duration**, while reference images and audio are free. See [MAGI-2.5](/en/api-reference/video/magi-2.5).
+- **2027-01-01 12:00 (UTC+8) rate adjustment notice**: As upstream promotional discounts expire, rates for `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.6-flash`, and `flux-3.1-image` are scheduled for review and adjustment. Check live rates and pre-request estimates at [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing) and [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote).
+</Update>
+
 <Update label="2026-12-25" description="OpenAI TTS shutdown correction (2027-01-06), Claude 5.6 launch & live pricing unification">
 - **Upstream Shutdown Correction (OpenAI TTS)**: On **October 1, 2026**, OpenAI announced the shutdown of `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` (including snapshots `gpt-4o-mini-tts-2025-03-20` and `gpt-4o-mini-tts-2025-12-15`) effective **January 6, 2027**. The earlier note in the 2026-09-08 transcription notice stating `gpt-4o-mini-tts` was unaffected is hereby corrected. OpenAI's recommended replacement `gpt-realtime-2.1-mini` runs on the **Realtime API** rather than `/v1/audio/speech`; WaveAPI will delist the affected TTS models on **2027-01-06**. Plan migrations ahead of time — see [Text-to-Speech](/en/api-reference/audio/tts).
 - **New Models · Claude Opus 5.6 & Sonnet 5.6**: Launched `claude-opus-5-6` and `claude-sonnet-5-6` with 1M input context, 128K output, always-on adaptive thinking (`medium` default effort; supports `low` / `medium` / `high` / `xhigh` / `max`), JSON Schema structured outputs, Web Search (`web_search_20250305`), and 5-minute / 1-hour cache writes. See [Text Models Overview](/en/api-reference/text/overview).

@@ -108,7 +108,7 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 </ParamField>
 
 <ParamField body="version" type="string">
-  Midjourney 模型版本：`v5.1`、`v5.2`、`v6.1`、`v7`、`v8.1`、`v8.2`、`niji6` 或 `niji7`。链式动作沿用来源任务的版本。
+  Midjourney 模型版本：`v5.1`、`v5.2`、`v6.1`、`v7`、`v8.1`、`v8.2`、`v9`（或 `9`）、`niji6`、`niji7` 或 `niji8`。链式动作沿用来源任务的版本。
 </ParamField>
 
 <ParamField body="ref_task_id" type="string">
@@ -196,7 +196,11 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 </ParamField>
 
 <ParamField body="hd" type="boolean">
-  仅 `imagine`。高清输出（`--hd`），仅 `v8.1` 与 `v8.2`。
+  仅 `imagine`。高清输出（`--hd`），支持 `v9`、`v8.1`、`v8.2` 与 `niji8`，不可与 `draft` 同时开启；`v9` 开启后独立计档，且可与 `thinking` 叠加使用。
+</ParamField>
+
+<ParamField body="thinking" type="boolean">
+  仅 `imagine` 的 `v9`。开启思考模式先分析提示词再构图，适合多主体复杂位置关系；可与 `hd` 同时开启，单独及叠加档位分别计费。
 </ParamField>
 
 <ParamField body="stop" type="integer">
@@ -222,11 +226,12 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 | `zoom`、`pan`、`inpaint` 的来源任务 | 必须是 `upscale` 得到的单图，四宫格要先 `upscale` |
 | `pan` | 支持 `v6.1`、`v7`、`v8.1`、`v8.2`、`niji6` |
 | `remix-strong`、`remix-subtle` | 来源任务必须是 `v8.1` 或 `v8.2` |
+| `v9` 速度与比例 | `v9` 仅支持 `fast`（传 `relax` 返回 `400`，省略或传 `turbo` 按 `fast` 处理）；传参考图且省略 `aspect_ratio` 时自动跟随首张参考图比例；支持选图后 4K 放大（单独计费） |
 | `inpaint` | 本身不出图，要再调 `modal` 补掩码 |
 
 ## 计费
 
-按次固定价，两个计费维度：**动作**与 **`speed` 档**。每个动作一个价，同一动作下 `relax`、`fast`、`turbo` 三档价格不同。`imagine` 一次返回 4 张图，按一次任务计费，不按张数。
+按次固定价，维度包括：**动作**、**`speed` 档**，以及 **`v9` 的 `hd` / `thinking` 组合档位**（`v9-fast`、`v9-hd-fast`、`v9-thinking-fast`、`v9-hd-thinking-fast`）。`imagine` 一次返回 4 张图，按一次任务计费，不按张数。
 
 实时单价见 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote) 或控制台「模型市场」。单次调用的实际美元扣费见任务响应里的 `cost_usd`（6 位小数 USD）。
 

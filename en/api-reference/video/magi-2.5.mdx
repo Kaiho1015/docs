@@ -1,0 +1,86 @@
+---
+title: "MAGI-2.5"
+description: "Generate 4–30s fixed 1080p videos with default audio from text, start/end frames, or up to 50 images, 10 videos and 10 audio clips."
+api: "POST https://api.qingbo.ai/v1/tasks"
+---
+
+`magi-2.5` is Sand AI's 1080p native-audio video model supporting `4–30` second outputs with dialogue, SFX, and ambient sound enabled by default across text-to-video, first/last frames, and large-scale multimodal references.
+
+## Quick start
+
+```bash
+curl -X POST https://api.qingbo.ai/v1/tasks \
+  -H "Authorization: Bearer $WAVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: magi-2.5-example-001" \
+  -d '{
+  "model": "magi-2.5",
+  "action": "generate",
+  "prompt": "A yellow paper boat drifts across a calm dawn lake with gentle ripples and distant birdsong.",
+  "duration": 5,
+  "aspect_ratio": "16:9",
+  "generate_audio": true
+}'
+```
+
+## Modes & reference limits
+
+| Mode | Inputs | Aspect ratios |
+|---|---|---|
+| Text-to-video | `prompt` and optional common fields | `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9` |
+| First / last frame I2V | 1–2 `image_urls` (or `first_frame_image` / optional `last_frame_image`) | `16:9`, `9:16`, `1:1`, `4:3`, `3:4` (**`21:9` unsupported**) |
+| Multimodal reference | Set `omni_reference_task_type: "reference"`; up to **50 images, 10 videos, 10 audio clips** (video/audio 2–30s each, ≤ 30s total per type) | `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9` |
+
+## Parameters
+
+<ParamField body="model" type="string" required>
+  Exact model ID: `magi-2.5`.
+</ParamField>
+
+<ParamField body="prompt" type="string" required>
+  Required in every mode; up to 15,000 characters.
+</ParamField>
+
+<ParamField body="duration" type="integer" default="5">
+  Output duration in integer seconds (`4`–`30`).
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string" default="16:9">
+  Image-to-video matches the opening frame when omitted and rejects `21:9`.
+</ParamField>
+
+<ParamField body="generate_audio" type="boolean" default="true">
+  Enabled by default. Setting `false` does not lower the charge.
+</ParamField>
+
+<ParamField body="omni_reference_task_type" type="string">
+  Set to `"reference"` for multimodal reference mode.
+</ParamField>
+
+<ParamField body="image_urls" type="string[]">
+  Up to 2 images for frame mode; up to 50 public JPEG / PNG / WebP URLs for reference mode.
+</ParamField>
+
+<ParamField body="video_urls" type="string[]">
+  Up to 10 public MP4 / MOV reference videos (2–30s each, ≤ 30s combined).
+</ParamField>
+
+<ParamField body="audio_urls" type="string[]">
+  Up to 10 public MP3 / WAV reference audio clips (2–30s each, ≤ 30s combined).
+</ParamField>
+
+<ParamField body="seed" type="integer">
+  Integer from `0` to `2147483647`.
+</ParamField>
+
+<ParamField body="nsfw_check" type="boolean" default="false">
+  Run pre-submission content moderation.
+</ParamField>
+
+Output is fixed at `1080p`. Other `resolution` values, `negative_prompt`, `watermark`, and `enhance_prompt` return `400`.
+
+## Billing & migration notes
+
+- **Key difference vs `magi-2`:** Reference videos in `magi-2.5` are **billed separately by source duration** (each clip rounded to whole seconds and summed), on top of output video duration. If `input_video_seconds` is omitted at submission, the gateway reserves the 30-second ceiling and settles to actual measured duration on completion.
+- Reference images, reference audio, aspect ratio, and `generate_audio: false` incur no surcharge or discount.
+- Check live rates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), [wave.qingbo.ai/explore](https://wave.qingbo.ai/explore), or via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote).
