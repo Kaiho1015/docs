@@ -71,4 +71,6 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 
 ## 结果与计费
 
-用 `GET /v1/tasks/{task_id}` 查询。完成后从 `result.videos[0].url` 取回文件。按输出分辨率和秒数计费。实结金额见 `cost_usd`。费率以[定价页](https://wave.qingbo.ai/pricing)为准。
+用 [`GET /v1/tasks/{task_id}`](/cn/api-reference/task/status) 查询。完成后从 `result.videos[0].url` 取回文件。按输出分辨率和秒数计费（声音开关不影响单价）。实结金额以 `cost_usd` 为准，实时费率请查看 [定价页](https://wave.qingbo.ai/pricing)、[模型市场](https://wave.qingbo.ai/explore) 或调用 [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/cn/api-reference/account/quote)。
+
+通用回调、等待、幂等和费用上限见 [提交任务](/cn/api-reference/task/submit)。

@@ -71,4 +71,6 @@ curl -X POST https://api.qingbo.ai/v1/tasks \
 
 ## Results and billing
 
-Poll `GET /v1/tasks/{task_id}`. Once complete, read `result.videos[0].url`. Billed by output resolution and seconds. See `cost_usd` for the final charge and [pricing](https://wave.qingbo.ai/pricing) for current rates.
+Poll [`GET /v1/tasks/{task_id}`](/en/api-reference/task/status). Once complete, read `result.videos[0].url`. Billed by output resolution and seconds (`generate_audio` does not change the rate). Read the final USD charge from `cost_usd` and check live rates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), [wave.qingbo.ai/explore](https://wave.qingbo.ai/explore), or via [`POST https://wave.qingbo.ai/api/qingbo/portal/quote`](/en/api-reference/account/quote).
+
+For callbacks, waiting, idempotency and spending limits, see [Submit a task](/en/api-reference/task/submit).
