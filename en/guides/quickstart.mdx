@@ -42,7 +42,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.6-luna",
+    model="gpt-6.3-astra",
     messages=[
         {"role": "user", "content": "Hello! Tell me a little about yourself."}
     ]
@@ -60,7 +60,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5.6-luna',
+  model: 'gpt-6.3-astra',
   messages: [
     { role: 'user', content: 'Hello! Tell me a little about yourself.' }
   ]
@@ -74,7 +74,7 @@ curl https://api.qingbo.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -d '{
-    "model": "gpt-5.6-luna",
+    "model": "gpt-6.3-astra",
     "messages": [
       {"role": "user", "content": "Hello! Tell me a little about yourself."}
     ]
@@ -90,7 +90,7 @@ curl https://api.qingbo.ai/v1/chat/completions \
   "id": "chatcmpl-123",
   "object": "chat.completion",
   "created": 1765152000,
-  "model": "gpt-5.6-luna",
+  "model": "gpt-6.3-astra",
   "choices": [{
     "index": 0,
     "message": {
@@ -111,7 +111,7 @@ curl https://api.qingbo.ai/v1/chat/completions \
 ## Next Steps
 
 <Tip>
-`gpt-5.6-luna` is only an example. Available text models and verified capabilities are listed in the [Text Models Overview](/en/api-reference/text/overview); parameter names vary slightly by vendor (GPT-5 and later take `max_completion_tokens`, Claude takes `max_tokens`).
+`gpt-6.3-astra` is only an example. Available text models and verified capabilities are listed in the [Text Models Overview](/en/api-reference/text/overview); parameter names vary slightly by vendor (GPT-5 and later take `max_completion_tokens`, Claude takes `max_tokens`).
 </Tip>
 
 <CardGroup cols={2}>

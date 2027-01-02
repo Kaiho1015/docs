@@ -2,6 +2,15 @@
 title: "Model Updates"
 ---
 
+<Update label="2026-12-30" description="MiniMax H3 Highspeed, MAGI-2.5, Midjourney V9, HY 3.5 & Kling 4.5 Preview upgrades">
+**New Multimodal Video Models & Flagship Capability Upgrades**
+
+- **Video · `minimax-h3-highspeed`**: High-speed 4–15s 480P / 768P video with synchronized audio, single first- or last-frame I2V, start/end frame transitions, and up to 9 images / 3 videos / 3 audio clips; billable duration equals output duration plus total reference video duration (the first 5 images combined across first/last frames and reference images are free). See [MiniMax H3 Highspeed](/en/api-reference/video/minimax-h3-highspeed).
+- **Video · `magi-2.5`**: Fixed 1080p native-audio video supporting `4–30` seconds and up to 50 images, 10 videos, and 10 audio clips, with reference videos billed separately by source duration (images and audio free). See [MAGI-2.5](/en/api-reference/video/magi-2.5).
+- **Image · `midjourney` V9**: Adds `version: "v9"` (`fast` speed only) with `fast`, `thinking`, native `hd`, and combined `hd + thinking` tiers, automatic reference aspect-ratio inheritance, and separate 4K upscale billing. See [Midjourney](/en/api-reference/image/midjourney).
+- **Image & Video · `hy-image-v3.5-preview` & `kling-v4.5-preview`**: `hy-image-v3.5-preview` adds exact `width`/`height` and `WxH` pixel sizing tiered by shorter side (`≤1024` → `1k`, `1025–2048` → `2k`, `>2048` → `4k`); `kling-v4.5-preview` adds `1–9` reference images (`image_with_roles` / `image_urls`) at zero extra fee. Check live USD rates on [wave.qingbo.ai/pricing](https://wave.qingbo.ai/pricing), and see [HY Image 3.5 Preview](/en/api-reference/image/hy-image-v3-5-preview) / [Kling 4.5 Preview](/en/api-reference/video/kling-v4.5-preview).
+</Update>
+
 <Update label="2026-12-28" description="Bach 1.0 Pro Film & Bach 1.0 Pro Ads launch">
 **Video Rebirth Cinematic & Commercial Video Models `bach-1.0-pro-film` and `bach-1.0-pro-ads` Now Live**
 

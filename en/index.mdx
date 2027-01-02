@@ -16,7 +16,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.6-luna",
+    model="gpt-6.3-astra",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
@@ -32,7 +32,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5.6-luna',
+  model: 'gpt-6.3-astra',
   messages: [{ role: 'user', content: 'Hello!' }]
 });
 
@@ -44,7 +44,7 @@ curl https://api.qingbo.ai/v1/chat/completions \
   -H "Authorization: Bearer your-api-key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5.6-luna",
+    "model": "gpt-6.3-astra",
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
 ```
@@ -68,14 +68,14 @@ Access multimodal generation and reasoning models through WaveAPI.
     img="/images/cards/image-generation.svg"
     href="/en/api-reference/image/overview"
   >
-    GPT Image, Nano Banana, Seedream 5.5, FLUX 3, Kling Image, MAI-Image, and more
+    GPT Image, Nano Banana 3, Seedream 5.5, FLUX 3 / 3.1, Kling Image 4.0, MAI-Image, and more
   </Card>
   <Card
     title="Video Generation"
     img="/images/cards/video-generation.svg"
     href="/en/api-reference/video/overview"
   >
-    HappyWan, Seedance 2.5, Veo 3.1, Kling 4.0, Vidu Q4, MiniMax H3, Gemini Omni, and more
+    Bach 1.0 Pro, HappyWan, Seedance 2.6, Veo 3.1, Kling 4.5 Preview, Vidu Q4, MiniMax H3, and more
   </Card>
 </CardGroup>
 

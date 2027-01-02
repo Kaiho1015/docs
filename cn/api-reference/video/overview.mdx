@@ -3,7 +3,7 @@ title: "视频生成概述"
 description: "通过 /v1/tasks 统一端点调用所有视频生成与编辑模型，支持智能时长、全模态参考与实时报价"
 ---
 
-[Bach 1.0 Pro Film](/cn/api-reference/video/bach-1.0-pro-film) · [Bach 1.0 Pro Ads](/cn/api-reference/video/bach-1.0-pro-ads) · [Seedance 2.6](/cn/api-reference/video/seedance-2.6) · [Seedance 2.6 Flash](/cn/api-reference/video/seedance-2.6-flash) · [FLUX 3.1 Video](/cn/api-reference/video/flux-3.1-video)
+[MiniMax H3 Highspeed](/cn/api-reference/video/minimax-h3-highspeed) · [MAGI-2.5](/cn/api-reference/video/magi-2.5) · [Bach 1.0 Pro Film](/cn/api-reference/video/bach-1.0-pro-film) · [Bach 1.0 Pro Ads](/cn/api-reference/video/bach-1.0-pro-ads) · [Seedance 2.6](/cn/api-reference/video/seedance-2.6) · [Seedance 2.6 Flash](/cn/api-reference/video/seedance-2.6-flash) · [FLUX 3.1 Video](/cn/api-reference/video/flux-3.1-video)
 
 [Muse Video 2.0 经济版](/cn/api-reference/video/muse-video-2-rev) · [Kling 4.5 Preview](/cn/api-reference/video/kling-v4.5-preview) · [PixVerse V7](/cn/api-reference/video/pixverse-v7)
 
@@ -20,23 +20,26 @@ POST https://api.qingbo.ai/v1/tasks
 ## 支持的模型
 
 <CardGroup cols={2}>
+  <Card title="Bach 1.0 Pro 系列" href="/cn/api-reference/video/bach-1.0-pro-film">
+    Video Rebirth [Bach 1.0 Pro Film](/cn/api-reference/video/bach-1.0-pro-film) 与 [Bach 1.0 Pro Ads](/cn/api-reference/video/bach-1.0-pro-ads) — 最高 4K / 30 秒音画同步影视分镜、单传尾帧商品定格、全模态参考与既有原片编辑
+  </Card>
   <Card title="HappyWan 系列" href="/cn/api-reference/video/happywan">
     阿里云 `happywan` 与 `happywan-prime` — 最长 45 秒视频、最多 70 个全模态参考（50 图 + 10 视频 + 10 音频），480P / 720P / 1080P 原生音画同步，覆盖文生、首尾帧、参考生、编辑与延长五种模式
   </Card>
-  <Card title="Seedance 系列" href="/cn/api-reference/video/seedance">
-    字节跳动 Seedance 1.0 Pro / 2.0（含 Face 角色一致性专版）/ 2.5 / 2.5 Flash，最高 4K、30 秒及模型自定时长，支持视频编辑、延长与 `asset://` 素材库引用
+  <Card title="Seedance 系列" href="/cn/api-reference/video/seedance-2.6">
+    字节跳动 [Seedance 2.6](/cn/api-reference/video/seedance-2.6)、[Seedance 2.6 Flash](/cn/api-reference/video/seedance-2.6-flash) 与 [Seedance 1.0 / 2.0（含 Face 角色一致性专版）/ 2.5](/cn/api-reference/video/seedance)，最高 4K、30 秒及模型自定时长，支持视频编辑、延长与 `asset://` 素材库引用
   </Card>
   <Card title="Veo 系列" href="/cn/api-reference/video/veo">
     Google Veo 3.1 — 官方版 Fast / Quality 按秒计费（含原生音频）；经济版（`-rev`）与 Lite 整片固定价，支持 4K 与多图参考
   </Card>
   <Card title="Kling 系列" href="/cn/api-reference/video/kling">
-    快手可灵 3.0 Turbo / v2.6 / v3 / v3 Omni / Video O1 及动作控制；另有新一代 [Kling V4](/cn/api-reference/video/kling-v4) 与 [Kling V4 Flash](/cn/api-reference/video/kling-v4-flash)
+    快手可灵 3.0 Turbo / v2.6 / v3 / v3 Omni / Video O1 及动作控制；另有 [Kling V4](/cn/api-reference/video/kling-v4)、[Kling V4 Flash](/cn/api-reference/video/kling-v4-flash) 与 [Kling 4.5 Preview](/cn/api-reference/video/kling-v4.5-preview)
   </Card>
   <Card title="Vidu Q4 Preview" href="/cn/api-reference/video/vidu/vidu-q4-preview">
     生数科技 Vidu Q4 Preview — 五种模式（文生、首帧图生、首尾帧、15 图 + 3 音频参考生、视频参考编辑），最高 4K / 16 秒；另有 [Vidu Q3 系列](/cn/api-reference/video/vidu)
   </Card>
-  <Card title="MiniMax H3" href="/cn/api-reference/video/minimax-h3">
-    MiniMax H3 Lite / H3 / H3 Max 全模态视频生成，以及 H3 Regeneration 原生 2K 重渲染；纯文生/首尾帧另见 [Hailuo 系列](/cn/api-reference/video/hailuo)
+  <Card title="MiniMax H3 与 H3 Highspeed" href="/cn/api-reference/video/minimax-h3-highspeed">
+    [MiniMax H3 Highspeed](/cn/api-reference/video/minimax-h3-highspeed)（4–15 秒 480P/768P 音画同步、单尾帧图生与 12 路参考），以及 [MiniMax H3 / H3 Max / Regeneration](/cn/api-reference/video/minimax-h3)；纯文生/首尾帧另见 [Hailuo 系列](/cn/api-reference/video/hailuo)
   </Card>
   <Card title="万相 Wan 系列" href="/cn/api-reference/video/wan">
     阿里通义万相 2.5 / 2.6 / 2.7 / 2.7 R2V / 2.7 VideoEdit / 3.0，文生、图生、参考生与视频编辑
@@ -47,14 +50,14 @@ POST https://api.qingbo.ai/v1/tasks
   <Card title="Omni 视频系列" href="/cn/api-reference/video/omni/overview">
     Google Gemini Omni 1.2 Flash（官方版与 `-rev` 经济版）、Omni-Flash-Ext 与 Gemini Omni 1.1 Flash，最高 4K，支持编辑与续写
   </Card>
-  <Card title="FLUX 3 Video" href="/cn/api-reference/video/flux/flux-3-video">
-    Black Forest Labs FLUX 3 Video 标准 / Draft 两档，关键帧与续写，自带同步音频
+  <Card title="FLUX 3 / 3.1 Video" href="/cn/api-reference/video/flux-3.1-video">
+    Black Forest Labs [FLUX 3.1 Video](/cn/api-reference/video/flux-3.1-video) 与 [FLUX 3 Video](/cn/api-reference/video/flux/flux-3-video) 标准 / Draft 两档，关键帧与续写，自带同步音频
   </Card>
   <Card title="Grok Imagine Video 系列" href="/cn/api-reference/video/grok-imagine-video">
     xAI Grok Imagine Video 官方版、1.5 官方版与经济版（`-rev`），支持文生、图生与视频编辑
   </Card>
-  <Card title="MAGI-2 / SkyReels / PixVerse" href="/cn/api-reference/video/magi-2">
-    [MAGI-2](/cn/api-reference/video/magi-2)、[SkyReels V4 系列](/cn/api-reference/video/skyreels)、[PixVerse V6](/cn/api-reference/video/pixverse) 与 [PixVerse V6 Max](/cn/api-reference/video/pixverse-v6-max)
+  <Card title="MAGI-2.5 / SkyReels / PixVerse / Muse 2" href="/cn/api-reference/video/magi-2.5">
+    [MAGI-2.5](/cn/api-reference/video/magi-2.5)、[MAGI-2](/cn/api-reference/video/magi-2)、[SkyReels V4 系列](/cn/api-reference/video/skyreels)、[PixVerse V7](/cn/api-reference/video/pixverse-v7)、[PixVerse V6](/cn/api-reference/video/pixverse) 与 [Muse Video 2.0 经济版](/cn/api-reference/video/muse-video-2-rev)
   </Card>
 </CardGroup>
 

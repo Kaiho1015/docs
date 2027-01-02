@@ -3,7 +3,7 @@ title: "Video Generation Overview"
 description: "Call all video generation and editing models through the unified /v1/tasks endpoint with smart duration, omni-modal references, and real-time quoting"
 ---
 
-[Bach 1.0 Pro Film](/en/api-reference/video/bach-1.0-pro-film) · [Bach 1.0 Pro Ads](/en/api-reference/video/bach-1.0-pro-ads) · [Seedance 2.6](/en/api-reference/video/seedance-2.6) · [Seedance 2.6 Flash](/en/api-reference/video/seedance-2.6-flash) · [FLUX 3.1 Video](/en/api-reference/video/flux-3.1-video)
+[MiniMax H3 Highspeed](/en/api-reference/video/minimax-h3-highspeed) · [MAGI-2.5](/en/api-reference/video/magi-2.5) · [Bach 1.0 Pro Film](/en/api-reference/video/bach-1.0-pro-film) · [Bach 1.0 Pro Ads](/en/api-reference/video/bach-1.0-pro-ads) · [Seedance 2.6](/en/api-reference/video/seedance-2.6) · [Seedance 2.6 Flash](/en/api-reference/video/seedance-2.6-flash) · [FLUX 3.1 Video](/en/api-reference/video/flux-3.1-video)
 
 [Muse Video 2.0 Economy](/en/api-reference/video/muse-video-2-rev) · [Kling 4.5 Preview](/en/api-reference/video/kling-v4.5-preview) · [PixVerse V7](/en/api-reference/video/pixverse-v7)
 
@@ -20,23 +20,26 @@ See [Task System](/en/docs/task-system) for the complete lifecycle and settlemen
 ## Supported Models
 
 <CardGroup cols={2}>
+  <Card title="Bach 1.0 Pro Series" href="/en/api-reference/video/bach-1.0-pro-film">
+    Video Rebirth [Bach 1.0 Pro Film](/en/api-reference/video/bach-1.0-pro-film) and [Bach 1.0 Pro Ads](/en/api-reference/video/bach-1.0-pro-ads) — up to 4K / 30s synchronized audio-video storytelling, tail-frame product lock, omni-modal references, and video editing
+  </Card>
   <Card title="HappyWan Series" href="/en/api-reference/video/happywan">
     Alibaba `happywan` & `happywan-prime` — up to 45s long video and up to 70 omni-modal references (50 images + 10 videos + 10 audios), 480P / 720P / 1080P native audio-visual output across T2V, I2V, reference, edit, and extend
   </Card>
-  <Card title="Seedance Series" href="/en/api-reference/video/seedance">
-    ByteDance Seedance 1.0 Pro / 2.0 (incl. Face identity variants) / 2.5 / 2.5 Flash — up to 4K, 30s or smart duration, video editing, extension, and `asset://` library references
+  <Card title="Seedance Series" href="/en/api-reference/video/seedance-2.6">
+    ByteDance [Seedance 2.6](/en/api-reference/video/seedance-2.6), [Seedance 2.6 Flash](/en/api-reference/video/seedance-2.6-flash), and [Seedance 1.0 / 2.0 (incl. Face identity variants) / 2.5](/en/api-reference/video/seedance) — up to 4K, 30s or smart duration, video editing, extension, and `asset://` library references
   </Card>
   <Card title="Veo Series" href="/en/api-reference/video/veo">
     Google Veo 3.1 — Official Fast / Quality billed per second (with native audio); Economy (`-rev`) and Lite routes at per-clip pricing with 4K and reference support
   </Card>
   <Card title="Kling Series" href="/en/api-reference/video/kling">
-    Kuaishou Kling 3.0 Turbo / v2.6 / v3 / v3 Omni / Video O1 & Motion Control, plus [Kling V4](/en/api-reference/video/kling-v4) and [Kling V4 Flash](/en/api-reference/video/kling-v4-flash)
+    Kuaishou Kling 3.0 Turbo / v2.6 / v3 / v3 Omni / Video O1 & Motion Control, plus [Kling V4](/en/api-reference/video/kling-v4), [Kling V4 Flash](/en/api-reference/video/kling-v4-flash), and [Kling 4.5 Preview](/en/api-reference/video/kling-v4.5-preview)
   </Card>
   <Card title="Vidu Q4 Preview" href="/en/api-reference/video/vidu/vidu-q4-preview">
     ShengShu Vidu Q4 Preview — 5 modes (T2V, start-frame I2V, first/last frame, 15-image + 3-audio R2V, and video reference editing) up to 4K / 16s; see also [Vidu Q3 Series](/en/api-reference/video/vidu)
   </Card>
-  <Card title="MiniMax H3" href="/en/api-reference/video/minimax-h3">
-    MiniMax H3 Lite / H3 / H3 Max omni-modal video generation plus H3 Regeneration native 2K re-rendering; see also [Hailuo Series](/en/api-reference/video/hailuo)
+  <Card title="MiniMax H3 & H3 Highspeed" href="/en/api-reference/video/minimax-h3-highspeed">
+    [MiniMax H3 Highspeed](/en/api-reference/video/minimax-h3-highspeed) (4–15s 480P/768P synchronized audio, last-frame I2V & 12 mixed refs) plus [MiniMax H3 Lite / H3 / H3 Max / Regeneration](/en/api-reference/video/minimax-h3) and [Hailuo Series](/en/api-reference/video/hailuo)
   </Card>
   <Card title="Wan Series" href="/en/api-reference/video/wan">
     Alibaba Wan 2.5 / 2.6 / 2.7 / 2.7 R2V / 2.7 VideoEdit / 3.0 — text, image, reference, and video editing
@@ -47,14 +50,14 @@ See [Task System](/en/docs/task-system) for the complete lifecycle and settlemen
   <Card title="Omni Video Series" href="/en/api-reference/video/omni/overview">
     Google Gemini Omni 1.2 Flash (Official & `-rev` Economy), Omni-Flash-Ext, and Gemini Omni 1.1 Flash — up to 4K with video editing and continuation
   </Card>
-  <Card title="FLUX 3 Video" href="/en/api-reference/video/flux/flux-3-video">
-    Black Forest Labs FLUX 3 Video Standard & Draft tiers, keyframes and continuation with synchronized audio
+  <Card title="FLUX 3 / 3.1 Video" href="/en/api-reference/video/flux-3.1-video">
+    Black Forest Labs [FLUX 3.1 Video](/en/api-reference/video/flux-3.1-video) & [FLUX 3 Video](/en/api-reference/video/flux/flux-3-video) Standard / Draft tiers, keyframes and continuation with synchronized audio
   </Card>
   <Card title="Grok Imagine Video Series" href="/en/api-reference/video/grok-imagine-video">
     xAI Grok Imagine Video Official, 1.5 Official, and Economy (`-rev`) tiers — text, image, and video editing
   </Card>
-  <Card title="MAGI-2 / SkyReels / PixVerse" href="/en/api-reference/video/magi-2">
-    [MAGI-2](/en/api-reference/video/magi-2), [SkyReels V4 Series](/en/api-reference/video/skyreels), [PixVerse V6](/en/api-reference/video/pixverse), and [PixVerse V6 Max](/en/api-reference/video/pixverse-v6-max)
+  <Card title="MAGI-2.5 / SkyReels / PixVerse / Muse 2" href="/en/api-reference/video/magi-2.5">
+    [MAGI-2.5](/en/api-reference/video/magi-2.5), [MAGI-2](/en/api-reference/video/magi-2), [SkyReels V4 Series](/en/api-reference/video/skyreels), [PixVerse V7](/en/api-reference/video/pixverse-v7), [PixVerse V6](/en/api-reference/video/pixverse), and [Muse Video 2.0 Economy](/en/api-reference/video/muse-video-2-rev)
   </Card>
 </CardGroup>
 

@@ -2,6 +2,15 @@
 title: "模型动态"
 ---
 
+<Update label="2026-12-30" description="MiniMax H3 Highspeed、MAGI-2.5 上线与 Midjourney V9 / 混元 3.5 / Kling 4.5 能力升级">
+**多模态新模型上线与旗舰能力升级**
+
+- **视频 · `minimax-h3-highspeed`**：高速 4–15 秒 480P / 768P 有声视频，支持单首帧、单尾帧、首尾帧过渡与最多 9 图 / 3 视频 / 3 音频参考；计费时长 = 输出时长 + 参考视频总时长（首帧、尾帧与参考图合计前 5 张免费）。详见 [MiniMax H3 Highspeed](/cn/api-reference/video/minimax-h3-highspeed)。
+- **视频 · `magi-2.5`**：固定 1080p 有声视频，支持 `4–30` 秒及最多 50 图 / 10 视频 / 10 音频参考，参考视频按源时长另行计费（参考图与音频免费）。详见 [MAGI-2.5](/cn/api-reference/video/magi-2.5)。
+- **图像 · `midjourney` V9**：新增 `version: "v9"`（仅支持 `fast`），开放 `fast`、`thinking`、原生 `hd` 与 `hd + thinking` 分档报价，支持参考图比例自动继承与选图后 4K 放大单独计费。详见 [Midjourney](/cn/api-reference/image/midjourney)。
+- **图像与视频 · `hy-image-v3.5-preview` 与 `kling-v4.5-preview`**：`hy-image-v3.5-preview` 新增成对 `width`/`height` 与 `WxH` 像素规格按短边分档（`≤1024` → `1k`、`1025–2048` → `2k`、`>2048` → `4k`）；`kling-v4.5-preview` 新增 `1–9` 张参考图（`image_with_roles` / `image_urls`）且不另收费。实时美元单价见 [定价页](https://wave.qingbo.ai/pricing)，参数详见 [HY Image 3.5 Preview](/cn/api-reference/image/hy-image-v3-5-preview) 与 [Kling 4.5 Preview](/cn/api-reference/video/kling-v4.5-preview)。
+</Update>
+
 <Update label="2026-12-28" description="Bach 1.0 Pro Film 与 Bach 1.0 Pro Ads 双视频模型上线">
 **Video Rebirth 影视分镜模型 `bach-1.0-pro-film` 与商品广告模型 `bach-1.0-pro-ads` 正式上线**
 

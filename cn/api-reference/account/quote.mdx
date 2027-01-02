@@ -18,7 +18,7 @@ WaveAPI 提供两套互补的调用前实时报价端点，所有报价计算均
 适合在前端价格试算器、批量生成脚本或提交 `/v1/tasks` 前实时查询指定规格的美元价格。
 
 <ParamField body="slug" type="string" required>
-  官方标准模型标识（如 `"happywan"`、`"happywan-prime"`、`"seedream-5.5"`、`"gpt-6.2-sol"`）。
+  官方标准模型标识（如 `"happywan"`、`"happywan-prime"`、`"seedream-5.5"`、`"gpt-6.3-astra"`）。
 </ParamField>
 
 <ParamField body="action" type="string" default="generate">
@@ -124,7 +124,7 @@ curl -X POST https://wave.qingbo.ai/waveapi/public/spend_quote \
   -d '{
     "kind": "chat",
     "request": {
-      "model": "gpt-6.2-sol",
+      "model": "gpt-6.3-astra",
       "messages": [{"role": "user", "content": "Summarize WaveAPI v3 Spend Guard in 3 bullets."}],
       "max_completion_tokens": 256
     }
@@ -136,7 +136,7 @@ import requests
 
 API_KEY = "YOUR_API_KEY"
 chat_payload = {
-    "model": "gpt-6.2-sol",
+    "model": "gpt-6.3-astra",
     "messages": [{"role": "user", "content": "Summarize WaveAPI v3 Spend Guard in 3 bullets."}],
     "max_completion_tokens": 256,
 }

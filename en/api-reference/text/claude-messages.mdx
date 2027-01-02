@@ -13,7 +13,7 @@ curl -X POST https://api.qingbo.ai/v1/messages \
   -H "Content-Type: application/json" \
   -H "anthropic-version: 2023-06-01" \
   -d '{
-    "model": "claude-sonnet-5",
+    "model": "claude-sonnet-5-6",
     "max_tokens": 1024,
     "system": "你是一个专业的AI助手。",
     "messages": [
@@ -34,7 +34,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-sonnet-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     system="你是一个专业的AI助手。",
     messages=[
@@ -54,7 +54,7 @@ const client = new Anthropic({
 });
 
 const message = await client.messages.create({
-  model: 'claude-sonnet-5',
+  model: 'claude-sonnet-5-6',
   max_tokens: 1024,
   system: '你是一个专业的AI助手。',
   messages: [
@@ -78,7 +78,7 @@ import (
 
 func main() {
     payload := map[string]interface{}{
-        "model":      "claude-sonnet-5",
+        "model":      "claude-sonnet-5-6",
         "max_tokens": 1024,
         "system":     "你是一个专业的AI助手。",
         "messages": []map[string]string{
@@ -111,7 +111,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
         String payload = """
         {
-          "model": "claude-sonnet-5",
+          "model": "claude-sonnet-5-6",
           "max_tokens": 1024,
           "system": "你是一个专业的AI助手。",
           "messages": [
@@ -149,7 +149,7 @@ public class Main {
         "text": "你好！我是Claude。很高兴见到你。"
     }
   ],
-    "model": "claude-sonnet-5",
+    "model": "claude-sonnet-5-6",
   "stop_reason": "end_turn",
     "stop_sequence": null,
   "usage": {
@@ -237,7 +237,7 @@ Set the Anthropic SDK base URL to `https://api.qingbo.ai`; the SDK appends `/v1/
 <ParamField body="model" type="string" required>
   Model ID.
 
-  Every text model can be called on this endpoint except the GPT-5.6, GPT-6 and GPT-6.1 series (`gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6-astra`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`) and the models that accept only the [Responses API](/en/api-reference/text/openai-multimodal): `gpt-5-pro`, `gpt-5.2-pro`, `gpt-5.4-pro`, `gpt-5.3-codex`, `o3-pro`. These models return `400` here.
+  Every text model can be called on this endpoint except the GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, and GPT-6.3 series (`gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6-astra`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.3-astra`) and the models that accept only the [Responses API](/en/api-reference/text/openai-multimodal): `gpt-5-pro`, `gpt-5.2-pro`, `gpt-5.4-pro`, `gpt-5.3-codex`, `o3-pro`. These models return `400` here.
 
   Cache tiers and supported capabilities for each model are in the [Text Models Overview](/en/api-reference/text/overview).
 
@@ -414,7 +414,7 @@ Set the Anthropic SDK base URL to `https://api.qingbo.ai`; the SDK appends `/v1/
 
 ```json theme={null}
 {
-  "model": "claude-sonnet-5",
+  "model": "claude-sonnet-5-6",
   "max_tokens": 1024,
   "messages": [
     {"role": "user", "content": "解释一下量子计算"}
@@ -426,7 +426,7 @@ Set the Anthropic SDK base URL to `https://api.qingbo.ai`; the SDK appends `/v1/
 
 ```json theme={null}
 {
-  "model": "claude-sonnet-5",
+  "model": "claude-sonnet-5-6",
   "max_tokens": 1024,
   "messages": [
     {"role": "user", "content": "你好"},
@@ -440,7 +440,7 @@ Set the Anthropic SDK base URL to `https://api.qingbo.ai`; the SDK appends `/v1/
 
 ```json theme={null}
 {
-  "model": "claude-sonnet-5",
+  "model": "claude-sonnet-5-6",
   "max_tokens": 1024,
   "system": "你是一位经验丰富的数据科学家，专长包括统计分析和机器学习。",
   "messages": [
@@ -453,7 +453,7 @@ Set the Anthropic SDK base URL to `https://api.qingbo.ai`; the SDK appends `/v1/
 
 ```json theme={null}
 {
-  "model": "claude-sonnet-5",
+  "model": "claude-sonnet-5-6",
   "max_tokens": 1024,
   "messages": [
     {"role": "user", "content": "列出5个Python最佳实践"},
